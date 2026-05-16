@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Call Assistance -AnnaSeva</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+    }
+
+      /* Header Styling */
+      
+    .sidebar {
+  position: fixed;
+  top: 0;
+  left: -250px; /* hidden by default */
+  width: 250px;
+  height: 100%;
+  background: #333;
+  color: white;
+  padding-top: 60px;
+  transition: left 0.3s ease;
+  z-index: 1000;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  padding: 10px;
+}
+
+.sidebar ul li a {
+  color: white;
+  text-decoration: none;
+}
+
+.sidebar.show {
+  left: 0; /* slide in */
+}
+
+.sidebar-toggle {
+  position: fixed;
+  top: 15px;
+  left: 15px; 
+  color: rgb(2, 2, 2);
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+        header {
+            background-color: #f8f9fc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 50px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            color: #0e0e0f;
+            margin: 0;
+        }
+
+        nav a {
+            margin: 0 15px;
+            font-size: 1rem;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        nav .signup {
+            background-color: #035b1f;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            color: #a6ceff;
+            box-shadow: #0073ff;
+        }
+        nav a.active {
+            position: relative;
+            color: #4caaa6;
+            font-weight: bold;
+        }
+
+        nav a.active::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -5px;
+            transform: translateX(-50%);
+            width: 50%;
+            height: 5px;
+            background-color: #4caaa6;
+            border-radius: 0 0 10px 10px;
+        }
+
+
+    .video-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+    }
+
+    iframe {
+      width: 90%;
+      max-width: 1000px;
+      height: 600px;
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .footer {
+            padding: 5px;
+            background-color: var(--dark);
+            color: rgb(22, 19, 19);
+        }
+
+        .footer-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            color: var(--gray-400);
+            padding-top: 5px;
+            border-top: 1px solid var(--gray-800);
+        }
+
+  </style>
+</head>
+<body>
+
+  
+  <!-- Header -->
+  <header>
+    <h1>AnnaSeva</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="form.html">Surplus Food Form</a>
+        <a href="about.html" >About</a>
+        <a href="event.html">Events</a>
+        <a href="recipe.html">Recipe</a>
+        <a href="contact.html">Contact Us</a>
+        <a id="profile-link" href="profile.html" style="display: none;">Profile</a>
+        <a id="logout-link" href="#" style="display: none;" onclick="logout()">Logout</a>
+        <a id="login-link" href="login.html">Login</a>
+        <a id="signup-link" class="signup" href="signup.html">Sign Up</a>
+    </nav>
+</header>
+    <!-- Toggle Button -->
+<button id="sidebarToggle" class="sidebar-toggle">☰</button>
+
+<!-- Sidebar -->
+<div id="sidebar" class="sidebar">
+<h2>Menu</h2>
+<ul>
+  <li><a href="index.html">Home</a></li>
+  <li><a href="listing.html">Food Listings</a></li>
+  <li><a href="form.html">Surplus Food Form</a>
+  <li> <a href="about.html" class="active">About</a>
+  <li><a href="event.html">Events</a>
+  <li><a href="recipe.html">Recipe</a>
+  <li><a href="contact.html">Contact Us</a></li>
+  <li><a href="usage.html">Food Usage Form</a></li>
+  <li><a href="maps.html">View hotspots around you</a></li>
+  <li><a href="analytics.html">Analytics </a></li>
+  <li><a href="register.html">Volunteer Registration </a></li>
+  <li><a href="Call assistance.html">Call Assistance </a></li>
+</ul>
+</div>
+
+  <div class="video-container">
+    <iframe
+      src="https://meet.jit.si/AnnaSeva_CallAssisstance"
+      allow="camera; microphone; fullscreen; display-capture"
+    ></iframe>
+  </div>
+ <!-- Footer -->
+ <footer class="footer">
+  <div class="footer-container">
+      <div class="footer-copyright">
+          <p>&copy; 2025 Team HackGrid. All rights reserved.<br> Contact : +91 73187 88962 <br> Email: anna.seva.for.you@gmail.com</p>
+          <a href="#">Back to top</a>
+         </div>
+  </div>
+</footer>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const token = localStorage.getItem("token");
+            document.getElementById("profile-link").style.display = token ? "inline-block" : "none";
+            document.getElementById("logout-link").style.display = token ? "inline-block" : "none";
+            document.getElementById("login-link").style.display = token ? "none" : "inline-block";
+            document.getElementById("signup-link").style.display = token ? "none" : "inline-block";
+
+            const currentPage = window.location.pathname.split("/").pop();
+            const navLinks = document.querySelectorAll("nav a");
+            navLinks.forEach(link => {
+                if (link.getAttribute("href") === currentPage) link.classList.add("active");
+            });
+        });
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = "login.html";
+        }
+    </script>
+    <script>document.getElementById("sidebarToggle").addEventListener("click", function () {
+        document.getElementById("sidebar").classList.toggle("show");
+    });
+    </script>
+
+
+  
+</body>
+</html>

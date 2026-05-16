@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Listings - AnnaSeva</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"> <!-- ✅ your CSS -->
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      background: #f8f9fa;
+    }
+
+    .sidebar {
+  position: fixed;
+  top: 0;
+  left: -250px; /* hidden by default */
+  width: 250px;
+  height: 100%;
+  background: #333;
+  color: white;
+  padding-top: 60px;
+  transition: left 0.3s ease;
+  z-index: 1000;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  padding: 10px;
+}
+
+.sidebar ul li a {
+  color: white;
+  text-decoration: none;
+}
+
+.sidebar.show {
+  left: 0; /* slide in */
+}
+
+.sidebar-toggle {
+  position: fixed;
+  top: 15px;
+  left: 15px; 
+  color: rgb(2, 2, 2);
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+        header {
+            background-color: #f8f9fc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 50px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            color: #0e0e0f;
+            margin: 0;
+        }
+
+        nav a {
+            margin: 0 15px;
+            font-size: 1rem;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        nav .signup {
+            background-color: #035b1f;
+            
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            color: #a6ceff;
+            box-shadow: #0073ff;
+        }
+        nav a.active {
+            position: relative;
+            color: #4caaa6;
+            font-weight: bold;
+        }
+
+        nav a.active::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -5px;
+            transform: translateX(-50%);
+            width: 50%;
+            height: 5px;
+            background-color: #4caaa6;
+            border-radius: 0 0 10px 10px;
+        }
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      padding: 15px;
+      position: relative;
+      transition: border 0.3s;
+      border-left: 6px solid green;
+    }
+
+    .card img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .status {
+      font-weight: bold;
+      padding: 5px 10px;
+      border-radius: 5px;
+      display: inline-block;
+    }
+
+    .status.green { background: #4caf50; color: white; }
+    .status.yellow { background: #ffc107; color: black; }
+    .status.red { background: #f44336; color: white; }
+
+    .footer {
+            padding: 5px;
+            background-color: #0f5b48;
+            
+        }
+
+        .footer-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            color:whitesmoke;
+            padding-top: 5px;
+            
+        }
+        .footer-link {
+            text-decoration: none;
+            color: wheat;
+            cursor: pointer;
+        }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>AnnaSeva</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="form.html">Surplus Food Form</a>
+        <a href="about.html" >About</a>
+        <a href="event.html">Events</a>
+        <a href="recipe.html">Recipe</a>
+        <a href="contact.html">Contact Us</a>
+        <a id="profile-link" href="profile.html" style="display: none;">Profile</a>
+        <a id="logout-link" href="#" style="display: none;" onclick="logout()">Logout</a>
+        <a id="login-link" href="login.html">Login</a>
+        <a id="signup-link" class="signup" href="signup.html">Sign Up</a>
+    </nav>
+</header>
+
+<button id="sidebarToggle" class="sidebar-toggle">☰</button>
+
+<!-- Sidebar -->
+<div id="sidebar" class="sidebar">
+    <h2>Menu</h2>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="listing.html">Food Listings</a></li>
+      <li><a href="form.html">Surplus Food Form</a>
+      <li> <a href="about.html" class="active">About</a>
+      <li><a href="event.html">Events</a>
+      <li><a href="recipe.html">Recipe</a>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="usage.html">Food Usage Form</a></li>
+      <li><a href="maps.html">View hotspots around you</a></li>
+      <li><a href="analytics.html">Analytics </a></li>
+      <li><a href="register.html">Volunteer Registration </a></li>
+      <li><a href="Call assistance.html">Call Assistance </a></li>
+    </ul>
+    </div>
+
+  <!-- Main -->
+  <main>
+    <div class="recipe-header">
+      <h2>Available Food Listings</h2>
+    </div>
+
+    <div id="cardContainer" class="card-container"></div>
+  </main>
+
+   <!-- Footer -->
+ <footer class="footer">
+  <div class="footer-container">
+      <div class="footer-copyright">
+          <p>&copy; 2025 Team HackGrid. All rights reserved.<br> Contact : +91 73187 88962 <br> Email: anna.seva.for.you@gmail.com</p>
+          <a href="#" class="footer-link">Back to top</a>
+      </div>
+  </div>
+</footer>
+
+  <script>
+  
+
+const cardContainer = document.getElementById("cardContainer");
+let foodItems = [];
+
+// Create card for each food item
+function createCard(food) {
+  const div = document.createElement("div");
+  div.className = "card";
+
+  div.innerHTML = `
+    <img src="${food.photo}" alt="${food.food_name}">
+    <h3>${food.food_name}</h3>
+    <p><strong>Quantity:</strong> ${food.quantity}<br>
+       <strong>Location:</strong> ${food.location}</p>
+    <p><strong>Expires in:</strong> <span class="timer"></span></p>
+    <span class="status">Good</span>
+  `;
+
+  food.timerEl = div.querySelector(".timer");
+  food.statusEl = div.querySelector(".status");
+  cardContainer.appendChild(div);
+}
+
+// Update timers, status, and delete expired items
+function updateTimers() {
+  const now = Date.now();
+  foodItems = foodItems.filter(food => {
+    const timeLeft = food.expiryTime - now;
+
+    if (timeLeft <= 0) {
+      // Update backend to mark as deleted
+      fetch(`http://localhost:5000/update_deleted/${food._id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ deleted: "yes" })
+      }).catch(err => console.error("Failed to update deleted status:", err));
+
+      // Remove card from UI
+      food.statusEl.closest(".card").remove();
+      return false;
+    }
+
+    // Update timer display
+    const hrs = Math.floor(timeLeft / 3600000);
+    const mins = Math.floor((timeLeft % 3600000) / 60000);
+    const secs = Math.floor((timeLeft % 60000) / 1000);
+    food.timerEl.textContent = `${hrs} hr ${mins} min ${secs} sec`;
+
+    // Set status based on remaining time
+    if (timeLeft > 3600000) { // >1 hr
+      food.statusEl.textContent = "Good";
+      food.statusEl.className = "status green";
+      food.statusEl.closest(".card").style.borderLeft = "6px solid green";
+    } else if (timeLeft > 1800000) { // 30 min – 1 hr
+      food.statusEl.textContent = "Expiring Soon";
+      food.statusEl.className = "status yellow";
+      food.statusEl.closest(".card").style.borderLeft = "6px solid orange";
+    } else { // <30 min
+      food.statusEl.textContent = "Urgent";
+      food.statusEl.className = "status red";
+      food.statusEl.closest(".card").style.borderLeft = "6px solid red";
+    }
+
+    return true;
+  });
+}
+
+// Fetch food listings from backend
+async function fetchFoodListings() {
+  try {
+    const res = await fetch("http://localhost:5000/get_food_listings");
+    const data = await res.json();
+
+    data.forEach(item => {
+      const photo = item.photos && item.photos.length > 0 ? item.photos[0] : "images/default_food.png";
+      const expiryTimestamp = item.expiryTime 
+        ? new Date(item.expiryTime).getTime() 
+        : Date.now() + 60 * 60000; // default 1 hr if missing
+
+      foodItems.push({
+        _id: item._id, // crucial for backend update
+        donor_name: item.donor_name || "Anonymous",
+        food_name: item["Food name"] || "Unnamed",
+        quantity: item.quantity + " " + (item["quantity unit"] || ""),
+        location: item.location || "N/A",
+        expiryTime: expiryTimestamp,
+        photo: photo,
+        notes: item.notes || "",
+        deleted: "no"
+      });
+    });
+
+    foodItems.forEach(createCard);
+  } catch (err) {
+    console.error("Error fetching food listings:", err);
+  }
+}
+
+// Start updating timers every second
+setInterval(updateTimers, 1000);
+
+// Initial fetch
+fetchFoodListings();
+
+  </script>
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const token = localStorage.getItem("token");
+        document.getElementById("profile-link").style.display = token ? "inline-block" : "none";
+        document.getElementById("logout-link").style.display = token ? "inline-block" : "none";
+        document.getElementById("login-link").style.display = token ? "none" : "inline-block";
+        document.getElementById("signup-link").style.display = token ? "none" : "inline-block";
+
+        const currentPage = window.location.pathname.split("/").pop();
+        const navLinks = document.querySelectorAll("nav a");
+        navLinks.forEach(link => {
+            if (link.getAttribute("href") === currentPage) link.classList.add("active");
+        });
+    });
+
+    function logout() {
+        localStorage.clear();
+        window.location.href = "login.html";
+    }
+</script>
+<script>document.getElementById("sidebarToggle").addEventListener("click", function () {
+    document.getElementById("sidebar").classList.toggle("show");
+});
+</script>
+</body>
+</html>

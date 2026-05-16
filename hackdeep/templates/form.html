@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Surplus Food Listing- AnnaSeva</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background: #f4f9f8;
+    background-image:url('https://www.nrdc.org/sites/default/files/styles/medium_16x9_100/public/2024-04/GettyImages-961009640.jpg.jpg?h=f2fcf546&itok=sKFxeLog');
+    background-size: cover;
+      background-position: center;
+ 
+  }
+  .sidebar {
+  position: fixed;
+  top: 0;
+  left: -250px; /* hidden by default */
+  width: 250px;
+  height: 100%;
+  background: #333;
+  color: white;
+  padding-top: 60px;
+  transition: left 0.3s ease;
+  z-index: 1000;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  padding: 10px;
+}
+
+.sidebar ul li a {
+  color: white;
+  text-decoration: none;
+}
+
+.sidebar.show {
+  left: 0; /* slide in */
+}
+
+.sidebar-toggle {
+  position: fixed;
+  top: 15px;
+  left: 15px; 
+  color: rgb(2, 2, 2);
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  z-index: 1100;
+}
+  header {
+            background-color: #f8f9fc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 50px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            color: #0e0e0f;
+            margin: 0;
+        }
+
+        nav a {
+            margin: 0 15px;
+            font-size: 1rem;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        nav .signup {
+            background-color: #035b1f;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            color: #a6ceff;
+            box-shadow: #0073ff;
+        }
+        nav a.active {
+            position: relative;
+            color: #4caaa6;
+            font-weight: bold;
+        }
+
+        nav a.active::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -5px;
+            transform: translateX(-50%);
+            width: 50%;
+            height: 5px;
+            background-color: #4caaa6;
+            border-radius: 0 0 10px 10px;
+        }
+  .container {
+    max-width: 650px;
+    margin: 40px auto;
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  }
+
+  h2 {
+    text-align: center;
+    color: #236e5f;
+    margin-bottom: 15px;
+  }
+
+  .progress-bar {
+    display: flex;
+    margin-bottom: 20px;
+  }
+
+  .progress-step {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    font-size: 14px;
+    color: #777;
+  }
+
+  .progress-step.active {
+    font-weight: bold;
+    color: #236e5f;
+  }
+
+  .form-step {
+    display: none;
+  }
+
+  .form-step.active {
+    display: block;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+  }
+
+  button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+  }
+
+  .btn-next {
+    background-color: #236e5f;
+    color: white;
+  }
+
+  .btn-prev {
+    background-color: #ccc;
+    margin-right: 10px;
+  }
+
+  .btn-submit {
+    background-color: #1b5b4f;
+    color: white;
+  }
+
+  .output-box {
+    margin-top: 25px;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    background: #f9f9f9;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    display: none;
+  }
+
+     .footer {
+            padding: 5px;
+            background-color: #0f5b48;
+            
+        }
+
+        .footer-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            color:whitesmoke;
+            padding-top: 5px;
+            
+        }
+        .footer-link {
+            text-decoration: none;
+            color: wheat;
+            cursor: pointer;
+        }
+            
+  @media (max-width: 600px) {
+    .container {
+      margin: 20px;
+      padding: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>AnnaSeva</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="form.html" class="active">Surplus Food Form</a>
+        <a href="about.html">About</a>
+        <a href="event.html">Events</a>
+        <a href="recipe.html">Recipe</a>
+        <a href="contact.html">Contact Us</a>
+        <a id="profile-link" href="profile.html" style="display: none;">Profile</a>
+        <a id="logout-link" href="#" style="display: none;" onclick="logout()">Logout</a>
+        <a id="login-link" href="login.html">Login</a>
+        <a id="signup-link" class="signup" href="signup.html">Sign Up</a>
+    </nav>
+</header>
+<!-- Toggle Button -->
+<button id="sidebarToggle" class="sidebar-toggle">☰</button>
+
+<!-- Sidebar -->
+<div id="sidebar" class="sidebar">
+<h2>Menu</h2>
+<ul>
+  <li><a href="index.html">Home</a></li>
+  <li><a href="listing.html">Food Listings</a></li>
+  <li><a href="form.html">Surplus Food Form</a>
+  <li> <a href="about.html" class="active">About</a>
+  <li><a href="event.html">Events</a>
+  <li><a href="recipe.html">Recipe</a>
+  <li><a href="contact.html">Contact Us</a></li>
+  <li><a href="usage.html">Food Usage Form</a></li>
+  <li><a href="maps.html">View hotspots around you</a></li>
+  <li><a href="analytics.html">Analytics </a></li>
+  <li><a href="register.html">Volunteer Registration </a></li>
+  <li><a href="Call assistance.html">Call Assistance </a></li>
+</ul>
+</div>
+
+<div class="container">
+  <h2>List Surplus Food</h2>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar">
+    <div class="progress-step active">Step 1</div>
+    <div class="progress-step">Step 2</div>
+    <div class="progress-step">Step 3</div>
+  </div>
+
+  <form id="food-form">
+
+    <!-- Step 1 -->
+    <div class="form-step active">
+      <div class="form-group" style="width: 96%">
+        <label>Food Name</label>
+        <input type="text" id="food_name" required>
+      </div>
+
+      <div class="form-group">
+        <label>Food Type</label>
+        <select id="food_category" required>
+          <option value="">Select</option>
+          <option>Raw</option>
+          <option>Boiled</option>
+          <option>Cooked</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Quantity</label>
+        <div style="display:flex; gap:10px;">
+          <input type="number" id="quantity" placeholder="e.g., 2" required>
+          <select id="quantity_unit">
+            <option>kg</option>
+            <option>grams</option>
+            <option>servings</option>
+            <option>liters</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" class="btn-next">Next</button>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="form-step">
+      <div class="form-group">
+        <label>Freshness</label>
+        <select id="freshness" required>
+          <option value="">Select</option>
+          <option>0-2 hrs</option>
+          <option>3-5 hrs</option>
+          <option>5-8 hrs</option>
+          <option>8+ hrs</option>
+        </select>
+      </div>
+
+      <div class="form-group" style="width: 96%">
+        <label>Allergens Present</label>
+        <input type="text" id="allergens" placeholder="e.g., Dairy, Peanuts">
+      </div>
+
+      <div class="form-group" style="width: 96%">
+        <label>Best Before</label>
+        <input type="datetime-local" id="expiry" required>
+      </div>
+
+      <button type="button" class="btn-prev">Previous</button>
+      <button type="button" class="btn-next">Next</button>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="form-step">
+      <div class="form-group" style="width: 96%">
+        <label for="location">Location</label>
+        <input type="text" id="location" name="location" placeholder="Enter your address..." required>
+      </div>
+
+      <div class="form-group">
+        <label>How to Contact You</label>
+        <select id="contact_method" required>
+          <option value="">Select</option>
+          <option value="phone">Phone</option>
+          <option value="email">Email</option>
+          <option value="whatsapp">WhatsApp</option>
+        </select>
+        <div id="contactDetailDiv" style="display:none;">
+            <label id="contactDetailLabel" for="contactDetail"></label>
+            <input type="text" id="contactDetail" name="contactDetail">
+        </div>
+      </div>
+
+      <div class="form-group" style="width: 96%">
+        <label>Upload Food Images (Optional)</label>
+        <input type="file" id="photo" accept="image/*" multiple>
+      </div>
+
+      <button type="button" class="btn-prev">Previous</button>
+      <button type="submit" class="btn-submit">Submit</button>
+    </div>
+
+    <!-- Gemini Output Box inside form -->
+    <div id="food-output" class="output-box"></div>
+
+  </form>
+  
+</div>
+ <!-- Footer -->
+  <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-copyright">
+                <p>&copy; 2025 Team HackGrid. All rights reserved.<br> Contact : +91 73187 88962 <br> Email: anna.seva.for.you@gmail.com</p>
+                <a href="#" class="footer-link">Back to top</a>
+            </div>
+        </div>
+    </footer>
+
+<script>
+let currentStep = 0;
+const steps = document.querySelectorAll(".form-step");
+const progressSteps = document.querySelectorAll(".progress-step");
+
+document.querySelectorAll(".btn-next").forEach(btn => {
+  btn.addEventListener("click", () => {
+    steps[currentStep].classList.remove("active");
+    progressSteps[currentStep].classList.remove("active");
+    currentStep++;
+    steps[currentStep].classList.add("active");
+    progressSteps[currentStep].classList.add("active");
+  });
+});
+
+document.querySelectorAll(".btn-prev").forEach(btn => {
+  btn.addEventListener("click", () => {
+    steps[currentStep].classList.remove("active");
+    progressSteps[currentStep].classList.remove("active");
+    currentStep--;
+    steps[currentStep].classList.add("active");
+    progressSteps[currentStep].classList.add("active");
+  });
+});
+
+// Geolocation Autocomplete
+document.addEventListener("DOMContentLoaded", function() {
+  const locationInput = document.getElementById("location");
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(position => {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+      fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`)
+        .then(response => response.json())
+        .then(data => {
+          if (data && data.display_name) {
+            locationInput.value = data.display_name;
+          } else {
+            locationInput.placeholder = "Unable to fetch address, please enter manually";
+          }
+        })
+        .catch(err => {
+          console.error("Error fetching address:", err);
+          locationInput.placeholder = "Enter your address";
+        });
+    }, () => {
+      locationInput.placeholder = "Enter your address";
+    });
+  } else {
+    locationInput.placeholder = "Enter your address";
+  }
+});
+
+// Contact detail dynamic input
+document.getElementById("contact_method").addEventListener("change", function() {
+  const contactDiv = document.getElementById("contactDetailDiv");
+  const contactLabel = document.getElementById("contactDetailLabel");
+  const contactInput = document.getElementById("contactDetail");
+
+  if (this.value === "phone") {
+    contactLabel.textContent = "Enter Phone Number";
+    contactInput.placeholder = "e.g., +91 98765 43210";
+    contactInput.type = "tel";
+    contactDiv.style.display = "block";
+    contactInput.required = true;
+  } else if (this.value === "email") {
+    contactLabel.textContent = "Enter Email Address";
+    contactInput.placeholder = "e.g., example@email.com";
+    contactInput.type = "email";
+    contactDiv.style.display = "block";
+    contactInput.required = true;
+  } else if (this.value === "whatsapp") {
+    contactLabel.textContent = "Enter WhatsApp Number";
+    contactInput.placeholder = "e.g., +91 98765 43210";
+    contactInput.type = "tel";
+    contactDiv.style.display = "block";
+    contactInput.required = true;
+  } else {
+    contactDiv.style.display = "none";
+    contactInput.required = false;
+  }
+});
+
+// Form submit and Gemini output inside form box
+document.getElementById("food-form").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const output = document.getElementById('food-output');
+  output.style.display = "block";
+  output.innerHTML = "<em>Submitting...</em>";
+
+  const userInput = {
+    food_name: document.getElementById('food_name').value,
+    food_category: document.getElementById('food_category').value,
+    quantity: document.getElementById('quantity').value,
+    quantity_unit: document.getElementById('quantity_unit').value,
+    freshness: document.getElementById('freshness').value,
+    allergens: document.getElementById('allergens').value,
+    expiry: document.getElementById('expiry').value,
+    location: document.getElementById('location').value,
+    contact_method: document.getElementById('contact_method').value,
+    contact_detail: document.getElementById('contactDetail').value
+  };
+
+  try {
+    const res = await fetch('http://127.0.0.1:5000/process_form', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(userInput)
+    });
+
+    const result = await res.json();
+    if (res.ok) {
+      output.innerHTML = `<strong>Gemini Analysis:</strong>\n${result.analysis}`;
+    } else {
+      output.innerHTML = `Error: ${result.error}`;
+    }
+  } catch (err) {
+    output.innerHTML = "Failed to connect to server.";
+  }
+});
+</script>
+<script>
+  // Check if user is logged in by checking for the token in localStorage
+  document.addEventListener("DOMContentLoaded", () => {
+      const token = localStorage.getItem("token");
+
+      if (token) {
+          // If user is logged in, hide login/signup and show profile/logout buttons
+          document.getElementById("profile-link").style.display = "inline-block";
+          document.getElementById("logout-link").style.display = "inline-block";
+          document.getElementById("login-link").style.display = "none";
+          document.getElementById("signup-link").style.display = "none";
+      } else {
+          // If not logged in, show login/signup
+          document.getElementById("login-link").style.display = "inline-block";
+          document.getElementById("signup-link").style.display = "inline-block";
+          document.getElementById("profile-link").style.display = "none";
+          document.getElementById("logout-link").style.display = "none";
+      }
+  });
+
+  // Logout function to clear localStorage and redirect to login page
+  function logout() {
+      localStorage.clear();
+      window.location.href = "login.html";  // Redirect to login page after logout
+  }
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const currentPage = window.location.pathname.split("/").pop(); // Get the file name
+    const navLinks = document.querySelectorAll("nav a");
+
+    navLinks.forEach(link => {
+      if (link.getAttribute("href") === currentPage) {
+        link.classList.add("active");
+      }
+    });
+
+    // Token-based login check
+    const token = localStorage.getItem("token");
+    document.getElementById("profile-link").style.display = token ? "inline-block" : "none";
+    document.getElementById("logout-link").style.display = token ? "inline-block" : "none";
+    document.getElementById("login-link").style.display = token ? "none" : "inline-block";
+    document.getElementById("signup-link").style.display = token ? "none" : "inline-block";
+  });
+</script>
+<script>document.getElementById("sidebarToggle").addEventListener("click", function () {
+  document.getElementById("sidebar").classList.toggle("show");
+});
+</script>
+
+</body>
+</html>

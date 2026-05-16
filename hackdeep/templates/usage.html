@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Food Usage Reporting Form- AnnaSeva</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background: #f4f9f8;
+    background-image: url('https://iappnetwork-prod.s3.ap-southeast-2.amazonaws.com/listHeaderLargeComponents/67fb43b9c9ced6002d928e7c/header_images/facebook_Evelyn%20.jpg');
+    background-size: cover;
+      background-position: center;
+  
+  }
+  header {
+            background-color: #f8f9fc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 50px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            color: #0e0e0f;
+            margin: 0;
+        }
+
+        nav a {
+            margin: 0 15px;
+            font-size: 1rem;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        nav .signup {
+            background-color: #035b1f;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            color: #a6ceff;
+            box-shadow: #0073ff;
+        }
+        nav a.active {
+            position: relative;
+            color: #4caaa6;
+            font-weight: bold;
+        }
+
+        nav a.active::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -5px;
+            transform: translateX(-50%);
+            width: 50%;
+            height: 5px;
+            background-color: #4caaa6;
+            border-radius: 0 0 10px 10px;
+        }
+  .container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 20px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #2d6a4f;
+    margin-bottom: 20px;
+  }
+
+  .form-step {
+    display: none;
+  }
+  .form-step.active {
+    display: block;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  input, select, textarea {
+    width: 95%;
+    padding: 10px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  .form-navigation {
+    display: flex;
+    justify-content: space-between;
+  }
+  .sidebar {
+  position: fixed;
+  top: 0;
+  left: -250px; /* hidden by default */
+  width: 250px;
+  height: 100%;
+  background: #333;
+  color: white;
+  padding-top: 60px;
+  transition: left 0.3s ease;
+  z-index: 1000;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  padding: 10px;
+}
+
+.sidebar ul li a {
+  color: white;
+  text-decoration: none;
+}
+
+.sidebar.show {
+  left: 0; /* slide in */
+}
+
+.sidebar-toggle {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+ color: rgb(17, 17, 17);
+ background: #f4f9f8;
+  border:rgb(0, 0, 0);
+  padding: 8px 12px;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+  button {
+    padding: 10px 20px;
+    background: #035033;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+  button:hover {
+    background: #cfd5d3;
+  }
+
+  .step-indicator {
+    text-align: center;
+    margin-bottom: 15px;
+  }
+   .footer {
+            padding: 5px;
+            background-color: #0f5b48;
+            
+        }
+
+        .footer-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            color:whitesmoke;
+            padding-top: 5px;
+            
+        }
+        .footer-link {
+            text-decoration: none;
+            color: wheat;
+            cursor: pointer;
+        }
+</style>
+</head>
+<body>
+    <header>
+        <h1>AnnaSeva</h1>
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="form.html">Surplus Food Form</a>
+            <a href="about.html" >About</a>
+            <a href="event.html">Events</a>
+            <a href="recipe.html">Recipe</a>
+            <a href="contact.html">Contact Us</a>
+            <a id="profile-link" href="profile.html" style="display: none;">Profile</a>
+            <a id="logout-link" href="#" style="display: none;" onclick="logout()">Logout</a>
+            <a id="login-link" href="login.html">Login</a>
+            <a id="signup-link" class="signup" href="signup.html">Sign Up</a>
+        </nav>
+    </header>
+    <!-- Toggle Button -->
+<button id="sidebarToggle" class="sidebar-toggle">☰</button>
+
+<!-- Sidebar -->
+<div id="sidebar" class="sidebar">
+  <h2>Menu</h2>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="listing.html">Food Listings</a></li>
+    <li><a href="form.html">Surplus Food Form</a>
+    <li> <a href="about.html">About</a>
+    <li><a href="event.html">Events</a>
+    <li><a href="recipe.html">Recipe</a>
+    <li><a href="contact.html">Contact Us</a></li>
+    <li><a href="usage.html">Food Usage Form</a></li>
+    <li><a href="maps.html">View hotspots around you</a></li>
+    <li><a href="analytics.html">Analytics </a></li>
+    <li><a href="register.html">Volunteer Registration </a></li>
+    <li><a href="Call assistance.html">Call Assistance </a></li>
+  </ul>
+</div>
+
+
+<div class="container">
+  <h1>Food Usage Report</h1>
+
+  <div class="step-indicator" id="stepIndicator">Step 1 of 3</div>
+
+  <form id="foodUsageForm">
+    
+    <!-- Step 1 -->
+    <div class="form-step active">
+      <label>Food Name / Description</label>
+      <input type="text" name="foodName" required>
+
+      <label>Quantity Reused</label>
+      <input type="number" name="quantity" min="0" required>
+      
+      <label>Unit</label>
+      <select name="unit" required>
+        <option value="">Select unit</option>
+        <option>Kg</option>
+        <option>g</option>
+        <option>Litres</option>
+        <option>ml</option>
+      </select>
+
+      <label>Date of Reuse</label>
+      <input type="date" name="reuseDate" required>
+
+      <label>Where it was reused</label>
+      <input type="text" name="reusePlace" required>
+
+      <label>How it was reused</label>
+      <textarea name="reuseMethod" required></textarea>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="form-step">
+      <label>Collection Location</label>
+      <input type="text" name="collectionLocation" required>
+
+      <label>Venue Type</label>
+      <select name="venueType" required>
+        <option value="">Select</option>
+        <option>Community Center</option>
+        <option>Event Hall</option>
+        <option>College Canteen</option>
+        <option>Hostels</option>
+        <option>Other</option>
+      </select>
+
+      <label>Collection Date & Time</label>
+      <input type="datetime-local" name="collectionDateTime" required>
+
+      <label>Collected By</label>
+      <input type="text" name="collectedBy" required>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="form-step">
+      <label>Challenges Faced</label>
+      <textarea name="challenges"></textarea>
+
+      <label>Impact Achieved</label>
+      <textarea name="impact"></textarea>
+
+      <label>Upload Photos</label>
+      <input type="file" name="photos" accept="image/*" multiple>
+
+      <button type="submit">Submit Report</button>
+    </div>
+
+    <div class="form-navigation">
+      <button type="button" id="prevBtn" style="display:none;">Previous</button>
+      <button type="button" id="nextBtn">Next</button>
+    </div>
+
+  </form>
+</div>
+ <!-- Footer -->
+  <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-copyright">
+                <p>&copy; 2025 Team HackGrid. All rights reserved.<br> Contact : +91 73187 88962 <br> Email: anna.seva.for.you@gmail.com</p>
+                <a href="#" class="footer-link">Back to top</a>
+            </div>
+        </div>
+    </footer>
+  <script>
+    // Sidebar toggle
+    document.getElementById("sidebarToggle").addEventListener("click", function () {
+        document.getElementById("sidebar").classList.toggle("show");
+    });
+  
+    // Step navigation
+    const steps = document.querySelectorAll(".form-step");
+    const nextBtn = document.getElementById("nextBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const stepIndicator = document.getElementById("stepIndicator");
+  
+    let currentStep = 0;
+  
+    function showStep(index) {
+        steps.forEach((step, i) => step.classList.toggle("active", i === index));
+        prevBtn.style.display = index > 0 ? "inline-block" : "none";
+        nextBtn.style.display = index < steps.length - 1 ? "inline-block" : "none";
+        stepIndicator.textContent = `Step ${index + 1} of ${steps.length}`;
+    }
+  
+    nextBtn.addEventListener("click", () => {
+        currentStep++;
+        showStep(currentStep);
+    });
+  
+    prevBtn.addEventListener("click", () => {
+        currentStep--;
+        showStep(currentStep);
+    });
+  
+    showStep(currentStep);
+  
+    // Form submission
+    document.getElementById("foodUsageForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+  
+        const form = e.target;
+  
+        // Collect form data
+        const usageData = {
+            foodReusedAmount: form.quantity.value + " " + form.unit.value,
+            reuseDate: form.reuseDate.value,
+            reuseLocation: form.reusePlace.value,
+            venueType: form.venueType.value,
+            reuseMethod: form.reuseMethod.value,
+            collectionDetails: {
+                collectionLocation: form.collectionLocation.value,
+                collectionDateTime: form.collectionDateTime.value,
+                collectedBy: form.collectedBy.value
+            },
+            additionalNotes: {
+                challenges: form.challenges.value,
+                impact: form.impact.value
+            }
+        };
+  
+        // Optional: handle file uploads
+        const photos = form.photos.files;
+        if (photos.length > 0) {
+            usageData.photos = [];
+            for (let i = 0; i < photos.length; i++) {
+                const file = photos[i];
+                const base64 = await toBase64(file);
+                usageData.photos.push(base64);
+            }
+        }
+  
+        // Show feedback div
+        let feedback = document.getElementById("usageFeedback");
+        if (!feedback) {
+            feedback = document.createElement("div");
+            feedback.id = "usageFeedback";
+            feedback.style.marginTop = "15px";
+            feedback.style.padding = "10px";
+            feedback.style.borderRadius = "8px";
+            feedback.style.border = "1px solid #ccc";
+            form.appendChild(feedback);
+        }
+        feedback.innerHTML = "Submitting...";
+        feedback.style.display = "block";
+  
+        try {
+            const res = await fetch("http://127.0.0.1:5000/usage", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(usageData)
+            });
+  
+            const result = await res.json();
+  
+            if (res.ok) {
+                feedback.innerHTML = `<strong>Success!</strong> Food usage data saved. ID: ${result.id}`;
+                form.reset();
+                currentStep = 0;
+                showStep(currentStep);
+            } else {
+                feedback.innerHTML = `<strong>Error:</strong> ${result.error}`;
+            }
+        } catch (err) {
+            feedback.innerHTML = "Failed to connect to server.";
+            console.error(err);
+        }
+    });
+  
+    // Helper function to convert file to base64
+    function toBase64(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = error => reject(error);
+        });
+    }
+  </script>
+  
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const token = localStorage.getItem("token");
+        document.getElementById("profile-link").style.display = token ? "inline-block" : "none";
+        document.getElementById("logout-link").style.display = token ? "inline-block" : "none";
+        document.getElementById("login-link").style.display = token ? "none" : "inline-block";
+        document.getElementById("signup-link").style.display = token ? "none" : "inline-block";
+
+        const currentPage = window.location.pathname.split("/").pop();
+        const navLinks = document.querySelectorAll("nav a");
+        navLinks.forEach(link => {
+            if (link.getAttribute("href") === currentPage) link.classList.add("active");
+        });
+    });
+
+    function logout() {
+        localStorage.clear();
+        window.location.href = "login.html";
+    }
+</script>
+</body>
+</html>

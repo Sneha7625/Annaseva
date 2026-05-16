@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics Dashboard- AnnaSeva</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9fafb;
+    }
+
+    .sidebar {
+  position: fixed;
+  top: 0;
+  left: -250px; /* hidden by default */
+  width: 250px;
+  height: 100%;
+  background: #333;
+  color: white;
+  padding-top: 60px;
+  transition: left 0.3s ease;
+  z-index: 1000;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  padding: 10px;
+}
+
+.sidebar ul li a {
+  color: white;
+  text-decoration: none;
+}
+
+.sidebar.show {
+  left: 0; /* slide in */
+}
+
+.sidebar-toggle {
+  position: fixed;
+  top: 15px;
+  left: 15px; 
+  color: rgb(2, 2, 2);
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+        header {
+            background-color: #f8f9fc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 50px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            color: #0e0e0f;
+            margin: 0;
+        }
+
+        nav a {
+            margin: 0 15px;
+            font-size: 1rem;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        nav .signup {
+            background-color: #035b1f;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            color: #a6ceff;
+            box-shadow: #0073ff;
+        }
+        nav a.active {
+            position: relative;
+            color: #4caaa6;
+            font-weight: bold;
+        }
+
+        nav a.active::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -5px;
+            transform: translateX(-50%);
+            width: 50%;
+            height: 5px;
+            background-color: #4caaa6;
+            border-radius: 0 0 10px 10px;
+        }
+
+    /* Layout */
+    .main {
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      color: #2c7a7b;
+      text-align: center;
+    }
+
+    .count-box {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: bold;
+      margin: 10px 0;
+      color: #2d3748;
+    }
+
+  .footer {
+            padding: 5px;
+            background-color: #0f5b48;
+            
+        }
+
+        .footer-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            color:whitesmoke;
+            padding-top: 5px;
+            
+        }
+        .footer-link {
+            text-decoration: none;
+            color: wheat;
+            cursor: pointer;
+        }
+
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>AnnaSeva</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="form.html">Surplus Food Form</a>
+        <a href="about.html" >About</a>
+        <a href="event.html">Events</a>
+        <a href="recipe.html">Recipe</a>
+        <a href="contact.html">Contact Us</a>
+        <a id="profile-link" href="profile.html" style="display: none;">Profile</a>
+        <a id="logout-link" href="#" style="display: none;" onclick="logout()">Logout</a>
+        <a id="login-link" href="login.html">Login</a>
+        <a id="signup-link" class="signup" href="signup.html">Sign Up</a>
+    </nav>
+</header>
+    <!-- Toggle Button -->
+<button id="sidebarToggle" class="sidebar-toggle">☰</button>
+
+<!-- Sidebar -->
+<div id="sidebar" class="sidebar">
+  <h2>Menu</h2>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="listing.html">Food Listings</a></li>
+    <li><a href="form.html">Surplus Food Form</a>
+    <li> <a href="about.html" class="active">About</a>
+    <li><a href="event.html">Events</a>
+    <li><a href="recipe.html">Recipe</a>
+    <li><a href="contact.html">Contact Us</a></li>
+    <li><a href="usage.html">Food Usage Form</a></li>
+    <li><a href="maps.html">View hotspots around you</a></li>
+    <li><a href="analytics.html">Analytics </a></li>
+    <li><a href="register.html">Volunteer Registration </a></li>
+    <li><a href="Call assistance.html">Call Assistance </a></li>
+  </ul>
+  </div>
+  <!-- Main Analytics Layout -->
+  <div class="main">
+    <!-- Food Saved Chart -->
+    <div class="card">
+      <h2>Food Saved (kg)</h2>
+      <canvas id="foodChart"></canvas>
+    </div>
+
+    <!-- People Served Count -->
+    <div class="card">
+      <h2>No. of People Served</h2>
+      <div class="count-box" id="peopleServedValue">0</div>
+      <canvas id="peopleChart"></canvas>
+    </div>
+
+    <!-- Carbon Saved -->
+    <div class="card">
+      <h2>Carbon Saved (kg CO₂)</h2>
+      <canvas id="carbonChart"></canvas>
+    </div>
+
+    <!-- Water Saved -->
+    <div class="card">
+      <h2>Water Saved (liters)</h2>
+      <canvas id="waterChart"></canvas>
+    </div>
+  </div>
+
+ <!-- Footer -->
+ <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-copyright">
+                <p>&copy; 2025 Team HackGrid. All rights reserved.<br> Contact : +91 73187 88962 <br> Email: anna.seva.for.you@gmail.com</p>
+                <a href="#" class="footer-link">Back to top</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const token = localStorage.getItem("token");
+            document.getElementById("profile-link").style.display = token ? "inline-block" : "none";
+            document.getElementById("logout-link").style.display = token ? "inline-block" : "none";
+            document.getElementById("login-link").style.display = token ? "none" : "inline-block";
+            document.getElementById("signup-link").style.display = token ? "none" : "inline-block";
+
+            const currentPage = window.location.pathname.split("/").pop();
+            const navLinks = document.querySelectorAll("nav a");
+            navLinks.forEach(link => {
+                if (link.getAttribute("href") === currentPage) link.classList.add("active");
+            });
+        });
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = "login.html";
+        }
+    </script>
+    <script>document.getElementById("sidebarToggle").addEventListener("click", function () {
+        document.getElementById("sidebar").classList.toggle("show");
+    });
+    </script>
+
+
+<script>
+  
+  function safeNum(value) {
+    return typeof value === "number" && !isNaN(value) ? value : 0;
+  }
+
+  async function loadAnalytics() {
+    try {
+      const res = await fetch("http://localhost:5000/analytics");
+      const data = await res.json();
+      if (data.error) throw new Error(data.error);
+
+      const totalFoodSaved = safeNum(data.totalFoodSaved);
+      const carbonSaved = safeNum(data.carbonSaved);
+      const waterSaved = safeNum(data.waterSaved);
+      const peopleServed = safeNum(data.peopleServed);
+
+      document.getElementById("peopleServedValue").innerText = peopleServed.toFixed(0);
+
+      // Food Saved Chart
+      // Food Saved Chart
+new Chart(document.getElementById("foodChart"), {
+  type: "bar",
+  data: {
+    labels: ["Today", "This Week", "This Month"],
+    datasets: [{
+      label: "kg",
+      data: [
+        safeNum(data.foodSaved.daily),
+        safeNum(data.foodSaved.weekly),
+        safeNum(data.foodSaved.monthly)
+      ],
+      backgroundColor: ["#38b2ac", "#68d391", "#81e6d9"]
+    }]
+  }
+});
+
+
+      // People Served (horizontal bar)
+      new Chart(document.getElementById("peopleChart"), {
+        type: "bar",
+        data: {
+          labels: ["People"],
+          datasets: [{ label: "No. Served", data: [peopleServed], backgroundColor: "#f56565" }]
+        },
+        options: { indexAxis: "y" }
+      });
+
+      // Carbon Saved
+      new Chart(document.getElementById("carbonChart"), {
+        type: "bar",
+        data: {
+          labels: ["Carbon Saved"],
+          datasets: [{ label: "kg CO₂", data: [carbonSaved], backgroundColor: "#4299e1" }]
+        }
+      });
+
+      // Water Saved
+      new Chart(document.getElementById("waterChart"), {
+        type: "bar",
+        data: {
+          labels: ["Water Saved"],
+          datasets: [{ label: "Liters", data: [waterSaved], backgroundColor: "#805ad5" }]
+        }
+      });
+
+    } catch (err) {
+      console.error("Error loading analytics:", err);
+    }
+  }
+  loadAnalytics();
+</script>
+</body>
+</html>

@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnnaSevA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variables */
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --dark: #292F36;
+            --light: #F7FFF7;
+            --accent: #FF9F1C;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --green-100: #dcfce7;
+            --green-800: #166534;
+            --yellow-100: #fef9c3;
+            --yellow-800: #92400e;
+            --yellow-400: #facc15;
+            --yellow-500: #eab308;
+        }
+
+        /* Base Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--gray-50);
+            color: var(--dark);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        .sidebar {
+  position: fixed;
+  top: 0;
+  left: -250px; /* hidden by default */
+  width: 250px;
+  height: 100%;
+  background: #333;
+  color: white;
+  padding-top: 60px;
+  transition: left 0.3s ease;
+  z-index: 1000;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  padding: 10px;
+}
+
+.sidebar ul li a {
+  color: white;
+  text-decoration: none;
+}
+
+.sidebar.show {
+  left: 0; /* slide in */
+}
+
+.sidebar-toggle {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  color: rgb(17, 16, 16);
+  border:rgb(5, 5, 5);
+  padding: 8px 12px;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+        /* Header Styles */
+        header {
+            background-color: #f8f9fc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 50px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            color: #0e0e0f;
+            margin: 0;
+        }
+
+        nav a {
+            margin: 0 15px;
+            font-size: 1rem;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        nav .signup {
+            background-color: #035b1f;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            color: #08d0a8;
+            box-shadow: #0073ff;
+        }
+        nav a.active {
+            position: relative;
+            color: #4caaa6;
+            font-weight: bold;
+        }
+
+        nav a.active::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -5px;
+            transform: translateX(-50%);
+            width: 50%;
+            height: 5px;
+            background-color: #4caaa6;
+            border-radius: 0 0 10px 10px;
+        }
+        /* Hero Slider */
+        .hero-section {
+            padding-top: 80px;
+        }
+
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            height: 384px;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,107,107,0.9) 0%, rgba(78,205,196,0.9) 100%);
+            opacity: 0.9;
+        }
+
+        .slide-content {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            right: 40px;
+            color: white;
+        }
+
+        .slide-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .slide-description {
+            font-size: 1.125rem;
+            margin-bottom: 16px;
+        }
+
+        .slider-control.prev,
+        .slider-control.next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 12px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            z-index: 10;
+        }
+
+        .slider-control.prev {
+            left: 16px;
+        }
+
+        .slider-control.next {
+            right: 16px;
+        }
+
+        .slider-control:hover {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        .slider-indicators {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .indicator-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: white;
+            opacity: 0.3;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .indicator-dot.active {
+            opacity: 1;
+        }
+
+        .indicator-dot:hover {
+            opacity: 0.7;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 64px 0;
+            background: linear-gradient(to right, var(--gray-50), var(--gray-100));
+        }
+
+        .stats-container {
+            width: 90%;
+            max-width: 0px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .stats-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .stats-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .stats-subtitle {
+            color: var(--gray-600);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 24px;
+        }
+
+        .stat-card {
+            background-color: white;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transform: translateY(-10px);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover .stat-icon {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .stat-number {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            color: var(--gray-600);
+            font-size: 1.1rem;
+        }
+
+        /* Recipes Section */
+        .recipes-section {
+            padding: 64px 0;
+        }
+
+        .recipes-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .recipes-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .recipes-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+        }
+
+        .view-all {
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .view-all:hover {
+            color: #ffeb52;
+        }
+        .card-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            }
+            .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 300px;
+            transition: transform 0.3s ease;
+            }
+            .card:hover { transform: translateY(-10px); }
+            .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px 8px 0 0;
+            display: block;
+            }
+            .card h3 { font-size: 1.4rem; margin: 10px 15px; }
+            .card p { font-size: 1rem; margin: 0 15px 15px; color: #666; }
+       
+        /* Events Section */
+        .events-section {
+            padding: 64px 0;
+            background-color: var(--gray-50);
+        }
+
+        .events-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .events-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .events-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 32px;
+        }
+
+        .event-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+
+        .event-card:hover {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .event-image-container {
+            position: relative;
+        }
+
+        .event-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .event-date {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background-color: white;
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 700;
+        }
+
+        .event-content {
+            padding: 24px;
+        }
+
+        .event-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .event-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .event-status {
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 9999px;
+        }
+
+        .event-status.available {
+            background-color: var(--green-100);
+            color: var(--green-800);
+        }
+
+        .event-status.limited {
+            background-color: var(--yellow-100);
+            color: var(--yellow-800);
+        }
+
+        .event-location {
+            display: flex;
+            align-items: center;
+            color: var(--gray-500);
+            margin-bottom: 12px;
+        }
+
+        .event-description {
+            color: var(--gray-600);
+            margin-bottom: 16px;
+        }
+
+        .event-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .event-price {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .event-book {
+            background-color: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .event-book:hover {
+            background-color: #ffd152;
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            padding: 10px 0;
+            padding-top: 1px;
+            background-color: #fff318;
+            color: rgb(5, 5, 5);
+            text-align: center;
+        }
+
+        .newsletter-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+            padding-top: 0px;
+        }
+
+        .newsletter-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .newsletter-subtitle {
+            max-width: 800px;
+            margin: 0 auto 32px;
+        }
+
+        .newsletter-form {
+            max-width: 448px;
+            margin: 0 auto;
+            display: flex;
+        }
+
+        .newsletter-input {
+            flex-grow: 1;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 8px 0 0 8px;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+            color: var(--gray-800);
+        }
+
+        .newsletter-button {
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 0 8px 8px 0;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .newsletter-button:hover {
+            background-color: #e67e00;
+        }
+
+      .footer {
+            padding: 5px;
+            background-color: #0f5b48;
+            
+        }
+
+        .footer-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            color:whitesmoke;
+            padding-top: 5px;
+            
+        }
+        .footer-link {
+            text-decoration: none;
+            color: wheat;
+            cursor: pointer;
+        }
+            
+
+        /* Responsive Styles */
+        @media (min-width: 640px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .recipes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .mobile-menu-button {
+                display: block;
+            }
+            
+            .slider-control {
+                display: flex;
+            }
+            
+            .logo-container {
+                margin: 0;
+            }
+            
+            .search-toggle {
+                display: block;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .recipes-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .events-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        /* Floating circle button */
+.chat-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #003531;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 2000;
+  transition: transform 0.2s ease-in-out;
+}
+.chat-toggle:hover {
+  transform: scale(1.1);
+}
+
+/* Chat Widget (hidden initially) */
+.chat-widget {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 350px;
+  height: 420px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 2000;
+}
+
+/* Header */
+.chat-header {
+  background: #003935;
+  color: white;
+  font-weight: bold;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.close-btn {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  color: white;
+  cursor: pointer;
+}
+
+/* Chat body */
+.chat-body {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  background: #86e4cc;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Footer input + button */
+.chat-footer {
+  display: flex;
+  border-top: 1px solid #ddd;
+}
+.chat-footer input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+.chat-footer button {
+  background: #004742;
+  color: white;
+  border: none;
+  padding: 0 16px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+.chat-footer button:hover {
+  background: #004741;
+}
+
+
+        @media (min-width: 1024px) {
+            .mobile-menu-button {
+                display: none;
+            }
+            
+            .desktop-nav {
+                display: flex;
+            }
+            
+            .search-toggle {
+                display: none;
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .header-container,
+            .stats-container,
+            .recipes-container,
+            .events-container,
+            .newsletter-container,
+            .footer-container {
+                width: 100%;
+                max-width: 1200px;
+            }
+        }         
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+     <header>
+        <h1>AnnaSeva</h1>
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="listing.html">Food Listings </a>
+            <a href="form.html">Surplus Food Form</a>
+            <a href="about.html">About</a>
+            <a href="event.html">Events</a>
+            <a href="recipe.html">Recipe</a>
+            <a href="contact.html">Contact Us</a>
+            <a id="profile-link" href="profile.html" style="display: none;">Profile</a>
+            <a id="logout-link" href="#" style="display: none;" onclick="logout()">Logout</a>
+            <a id="login-link" href="login.html">Login</a>
+            <a id="signup-link" class="signup" href="signup.html">Sign Up</a>
+        </nav>
+    </header>
+       <!-- Toggle Button -->
+<button id="sidebarToggle" class="sidebar-toggle">☰</button>
+
+<!-- Sidebar -->
+<div id="sidebar" class="sidebar">
+  <h2>Menu</h2>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="listing.html">Food Listings</a></li>
+    <li><a href="form.html">Surplus Food Form</a>
+    <li> <a href="about.html" class="active">About</a>
+    <li><a href="event.html">Events</a>
+    <li><a href="recipe.html">Recipe</a>
+    <li><a href="contact.html">Contact Us</a></li>
+    <li><a href="usage.html">Food Usage Form</a></li>
+    <li><a href="maps.html">View hotspots around you</a></li>
+    <li><a href="analytics.html">Analytics </a></li>
+    <li><a href="register.html">Volunteer Registration </a></li>
+    <li><a href="Call assistance.html">Call Assistance </a></li>
+  </ul>
+</div>
+    <!-- Hero Slider Section -->
+    <section class="hero-section">
+        <div class="slider-container">
+            <!-- Slides -->
+            <div class="slide active">
+                <img src="images/login.jpeg" class="slide-image">
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                    <h2 class="slide-title">Food Redistribution</h2>
+                    <p class="slide-description">The food you share today could be the reason someone smiles tomorrow</p>
+                    
+                </div>
+            </div>
+
+           
+            
+
+            <!-- Slider Indicators -->
+            <div class="slider-indicators" id="indicators"></div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-container">
+            <div class="stats-header">
+                <h2 class="stats-title">Our Community in Numbers</h2>
+                <p class="stats-subtitle">Join thousands of food enthusiasts and event organizers in our growing community</p>
+            </div>
+            
+            <div class="stats-grid">
+                <!-- Stat Card 1 -->
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3 class="stat-number" data-target="1250">0</h3>
+                    <p class="stat-label">Work Done</p>
+                </div>
+                
+                <!-- Stat Card 2 -->
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3 class="stat-number" data-target="850">6</h3>
+                    <p class="stat-label">Recipes</p>
+                </div>
+                
+                <!-- Stat Card 3 -->
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3 class="stat-number" data-target="320">3</h3>
+                    <p class="stat-label">Events</p>
+                </div>
+                
+                <!-- Stat Card 4 -->
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="stat-number" data-target="95">0</h3>
+                    <p class="stat-label">Quick Stats</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Recipes Section -->
+    <section class="recipes-section">
+        <div class="recipes-container">
+            <div class="recipes-header">
+                <h2 class="recipes-title">Featured Recipes</h2>
+                <a href="recipe.html" class="view-all">
+                    View All <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            
+                <!-- Recipe Card 1 -->
+                <div id="cardContainer" class="card-container">
+                    <!-- Hardcoded featured recipes -->
+                    <div class="card">
+                        <img src="images/Roti Pizza.png" alt="Leftover Roti → Roti Pizza">
+                        <h3>Leftover Roti → Roti Pizza</h3>
+                        <p>Use leftover roti/chapati as a pizza base.<br>Spread sauce/ketchup, add veggies, cheese, and bake or cook on tawa.</p>
+                    </div>
+
+                    <div class="card">
+                        <img src="images/Rice → Fried Rice.png" alt="Rice → Fried Rice">
+                        <h3>Rice → Fried Rice</h3>
+                        <p>Take leftover plain rice.<br>Stir fry with garlic, onion, veggies, soy sauce, and egg/chicken (optional).</p>
+                    </div>
+                    <div class="card">
+                        <img src="images/Bread → Bread Upma.png" alt="Bread → Bread Upma">
+                        <h3>Bread → Bread Upma</h3>
+                        <p>Tear leftover bread into pieces.<br>Toss with onion, tomato, curry leaves, and spices for a quick breakfast.</p>
+                    </div>
+                </div>        
+        </div>
+    </section>
+
+    <!-- Upcoming Events Section -->
+    <section class="events-section">
+        <div class="events-container">
+            <div class="events-header">
+                <h2 class="events-title">Upcoming Events</h2>
+                <a href="event.html" class="view-all">
+                    View All <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            
+            <div class="events-grid">
+                <!-- Event Card 1 -->
+                <div class="event-card">
+                    <div class="event-image-container">
+                          <div class="event-date">
+                            October 15
+                        </div>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-header">
+                            <h3 class="event-name">Italian Cooking Masterclass</h3>
+                            
+                        </div>
+                        
+                      
+                        <p class="event-description">Learn authentic Italian cooking techniques from Chef Marco in this hands-on workshop.</p>
+    
+                    </div>
+                </div>
+                
+                <!-- Event Card 2 -->
+                <div class="event-card">
+                    <div class="event-image-container">
+                           <div class="event-date">
+                            September 22
+                        </div>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-header">
+                            <h3 class="event-name">Wine & Cheese Pairing Night</h3>
+                   
+                        </div>
+                       
+                        <p class="event-description">Discover perfect pairings of fine wines and artisanal cheeses with our sommelier.</p>
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="newsletter-container">
+            <h2 class="newsletter-title">Stay Updated</h2>
+            <p class="newsletter-subtitle">Subscribe to our newsletter for the latest recipes, events, and cooking tips delivered to your inbox.</p>
+            
+            <div class="newsletter-form">
+                <input type="email" placeholder="Your email address" class="newsletter-input">
+                <button class="newsletter-button">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- Circle Toggle Button -->
+<button id="chat-toggle" 
+style="position: fixed; bottom: 20px; right: 20px; 
+       width: 55px; height: 55px; border-radius: 50%; 
+       background: #004743; color: white; border: none; 
+       font-size: 22px; cursor: pointer; 
+       box-shadow: 0 4px 12px rgba(0,0,0,0.3); 
+       z-index: 2100;">
+💬
+</button>
+
+<!-- Chatbot Box (hidden by default) -->
+<div id="chatbot-container" 
+style="position: fixed; bottom: 80px; right: 20px; 
+    width: 350px; height: 500px; background: white; 
+    border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+    display: none; flex-direction: column; overflow: hidden; z-index: 2000;">
+
+<div style="background: #003b37; padding: 10px; color: white; font-weight: bold; display: flex; justify-content: space-between; align-items: center;">
+🤖 SevaMitra
+<button id="close-chat" style="background:transparent; border:none; color:white; font-size:18px; cursor:pointer;">&times;</button>
+</div>
+
+<div id="chat-box" style="flex: 1; padding: 10px; overflow-y: auto; font-size: 14px;"></div>
+
+<div style="display: flex; border-top: 1px solid #ddd;">
+<input type="text" id="userInput" placeholder="Type a message..." 
+   style="flex:1; padding:10px; border:none; outline:none; font-size:14px;">
+<button onclick="sendMessage()" 
+    style="background:#023b37; border:none; color:white; padding: 0 20px; cursor:pointer;">
+Send
+</button>
+</div>
+</div>
+
+    
+     <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-copyright">
+                <p>&copy; 2025 Team HackGrid. All rights reserved.<br> Contact : +91 73187 88962 <br> Email: anna.seva.for.you@gmail.com</p>
+                <a href="#" class="footer-link">Back to top</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.getElementById("sidebarToggle").addEventListener("click", function () {
+        document.getElementById("sidebar").classList.toggle("show");
+        });
+    </script>
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+        
+        // Search Toggle
+        const searchToggle = document.getElementById('search-toggle');
+        const closeSearch = document.getElementById('close-search');
+        const searchBar = document.getElementById('search-bar');
+        
+        searchToggle.addEventListener('click', () => {
+            searchBar.classList.toggle('hidden');
+            mobileMenu.classList.remove('active');
+        });
+        
+        closeSearch.addEventListener('click', () => {
+            searchBar.classList.add('hidden');
+        });
+        
+        // Animate stats counting
+        const statNumbers = document.querySelectorAll('.stat-number');
+        const speed = 200;
+        
+        function animateStats() {
+            statNumbers.forEach(stat => {
+                const target = +stat.getAttribute('data-target');
+                const count = +stat.innerText;
+                const increment = target / speed;
+                
+                if (count < target) {
+                    stat.innerText = Math.ceil(count + increment);
+                    setTimeout(animateStats, 1);
+                } else {
+                    stat.innerText = target;
+                }
+            });
+        }
+        
+        // Start animation when stats section is in view
+        const statsSection = document.querySelector('.stats-section');
+        const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                animateStats();
+                observer.unobserve(statsSection);
+            }
+        });
+        
+        observer.observe(statsSection);
+
+        // Slider functionality
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const indicatorsContainer = document.getElementById('indicators');
+        let currentIndex = 0;
+        let autoSlideInterval;
+
+        function createIndicators() {
+            slides.forEach((_, i) => {
+                const dot = document.createElement('button');
+                dot.className = 'indicator-dot' + (i === 0 ? ' active' : '');
+                dot.addEventListener('click', () => {
+                    currentIndex = i;
+                    showSlide(currentIndex);
+                    resetAutoSlide();
+                });
+                indicatorsContainer.appendChild(dot);
+            });
+        }
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            const dots = indicatorsContainer.querySelectorAll('.indicator-dot');
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % slides.length;
+            showSlide(currentIndex);
+        }
+
+        function prevSlideFn() {
+            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+            showSlide(currentIndex);
+        }
+
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(nextSlide, 5000);
+        }
+
+        function resetAutoSlide() {
+            clearInterval(autoSlideInterval);
+            startAutoSlide();
+        }
+
+        prevBtn.addEventListener('click', () => { prevSlideFn(); resetAutoSlide(); });
+        nextBtn.addEventListener('click', () => { nextSlide(); resetAutoSlide(); });
+
+        createIndicators();
+        showSlide(currentIndex);
+        startAutoSlide();
+    </script>
+     <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const token = localStorage.getItem("token");
+            document.getElementById("profile-link").style.display = token ? "inline-block" : "none";
+            document.getElementById("logout-link").style.display = token ? "inline-block" : "none";
+            document.getElementById("login-link").style.display = token ? "none" : "inline-block";
+            document.getElementById("signup-link").style.display = token ? "none" : "inline-block";
+
+            const currentPage = window.location.pathname.split("/").pop();
+            const navLinks = document.querySelectorAll("nav a");
+            navLinks.forEach(link => {
+                if (link.getAttribute("href") === currentPage) link.classList.add("active");
+            });
+        });
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = "login.html";
+        }
+
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const subscribeBtn = document.querySelector(".newsletter-button");
+        const emailInput = document.querySelector(".newsletter-input");
+    
+        if (!subscribeBtn || !emailInput) return; // safety check
+    
+        subscribeBtn.addEventListener("click", () => {
+            const email = emailInput.value.trim();
+    
+            if (!email) {
+                alert("Please enter your email.");
+                return;
+            }
+    
+            fetch("http://127.0.0.1:5000/subscribe", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.message) {
+                    alert(data.message);
+                    emailInput.value = "";
+                } else {
+                    alert("Error: " + (data.error || "Unknown error"));
+                }
+            })
+            .catch(err => alert("Error: " + err.message));
+        });
+    });
+    </script>
+    <script>
+        /* ✅ SevaMitra Chatbot */
+        async function sendMessage() {
+          const inputField = document.getElementById("userInput");
+          const message = inputField.value.trim();
+          if (!message) return;
+        
+          const chatBox = document.getElementById("chat-box");
+          chatBox.innerHTML += `
+            <div style="text-align:right; margin:5px;">
+              <span style="background:#FF6B6B; color:white; padding:6px 10px; border-radius:10px; display:inline-block;">
+                ${message}
+              </span>
+            </div>`;
+          inputField.value = "";
+        
+          try {
+            let response = await fetch("http://127.0.0.1:5000/chatbot", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ message })
+            });
+        
+            let data = await response.json();
+            chatBox.innerHTML += `
+              <div style="text-align:left; margin:5px;">
+                <span style="background:#eee; padding:6px 10px; border-radius:10px; display:inline-block;">
+                  ${data.reply || "No response from server."}
+                </span>
+              </div>`;
+            chatBox.scrollTop = chatBox.scrollHeight;
+          } catch (err) {
+            chatBox.innerHTML += `
+              <div style="text-align:left; margin:5px;">
+                <span style="background:#eee; padding:6px 10px; border-radius:10px; display:inline-block; color:red;">
+                  Error: ${err.message}
+                </span>
+              </div>`;
+          }
+        }
+        </script>
+        <script>
+            // Show chatbot
+            document.getElementById("chat-toggle").addEventListener("click", function () {
+              document.getElementById("chatbot-container").style.display = "flex";
+              this.style.display = "none"; // hide circle
+            });
+            
+            // Hide chatbot
+            document.getElementById("close-chat").addEventListener("click", function () {
+              document.getElementById("chatbot-container").style.display = "none";
+              document.getElementById("chat-toggle").style.display = "block"; // show circle again
+            });
+            </script>
+            
+</body>
+</html>

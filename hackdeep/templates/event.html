@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Event Calendar — AnnaSeva</title>
+
+  <!-- FullCalendar v5 -->
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.5/main.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.5/main.min.js" defer></script>
+
+  <style>
+    :root{
+      --brand:#236e5f;
+      --brand-dark:#1e5d50;
+      --bg:#f7faff;
+      --card:#ffffff;
+      --shadow:0 8px 20px rgba(0,0,0,.12);
+      --radius:14px;
+      --text:#222;
+      --muted:#5f6b7a;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+      background:var(--bg);
+      color:var(--text);
+      display:flex;
+      flex-direction:column;
+      min-height:100vh;
+    }
+    .sidebar {
+  position: fixed;
+  top: 0;
+  left: -250px; /* hidden by default */
+  width: 250px;
+  height: 100%;
+  background: #333;
+  color: white;
+  padding-top: 60px;
+  transition: left 0.3s ease;
+  z-index: 1000;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  padding: 10px;
+}
+
+.sidebar ul li a {
+  color: white;
+  text-decoration: none;
+}
+
+.sidebar.show {
+  left: 0; /* slide in */
+}
+
+.sidebar-toggle {
+  position: fixed;
+  top: 15px;
+  left: 15px; 
+  color: rgb(2, 2, 2);
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+  
+    header {
+            background-color: #f8f9fc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 50px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            color: #0e0e0f;
+            margin: 0;
+        }
+
+        nav a {
+            margin: 0 15px;
+            font-size: 1rem;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        nav .signup {
+            background-color: #035b1f;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            color: #a6ceff;
+            box-shadow: #0073ff;
+        }
+        nav a.active {
+            position: relative;
+            color: #4caaa6;
+            font-weight: bold;
+        }
+
+        nav a.active::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -5px;
+            transform: translateX(-50%);
+            width: 50%;
+            height: 5px;
+            background-color: #4caaa6;
+            border-radius: 0 0 10px 10px;
+        }
+    main{
+      flex:1; padding:28px 18px; display:flex; justify-content:center;
+    }
+    .wrap{
+      width:100%; max-width:1100px;
+      display:flex; flex-direction:column; gap:18px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:16px;
+    }
+    .head{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      flex-wrap:wrap;
+    }
+    .title{
+      margin:0; font-size:1.25rem;
+    }
+    .actions{
+      display:flex; gap:10px;
+    }
+    .btn{
+      appearance:none; border:none; cursor:pointer;
+      padding:10px 14px; border-radius:10px;
+      font-weight:600;
+    }
+    .btn-primary{ background:var(--brand); color:#fff; }
+    .btn-primary:hover{ background:var(--brand-dark); }
+    .btn-ghost{ background:transparent; color:var(--brand); }
+
+    #calendar{
+      background:#fff; border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:12px; min-height: 680px;
+    }
+    .fc .fc-toolbar-title{ font-size:1.2rem; }
+    .fc-daygrid-event{ border-radius:8px; padding:2px 4px; }
+    .fc .fc-button{
+      border-radius:10px; border:none; background:#eef3f6; color:#222;
+    }
+    .fc .fc-button-primary{ background:var(--brand); border:none; }
+    .fc .fc-button-primary:hover{ background:var(--brand-dark); }
+    .fc .fc-today-button{ background:#eef3f6; color:#222; border:none; }
+    .fc .fc-day-today{
+      background: rgba(35,110,95,.06) !important;
+    }
+
+    .modal{
+      display:none; position:fixed; inset:0;
+      background:rgba(0,0,0,.45);
+      align-items:center; justify-content:center; padding:16px;
+      z-index:20;
+    }
+    .modal.open{ display:flex; }
+    .modal-card{
+      width:100%; max-width:480px; background:#fff; border-radius:16px;
+      box-shadow: var(--shadow); padding:18px;
+      animation: pop .18s ease;
+    }
+    @keyframes pop{ from{ transform:scale(.98); opacity:.8 } to{ transform:scale(1); opacity:1 } }
+    .modal-card h3{ margin:0 0 12px; }
+    .field{ display:flex; flex-direction:column; gap:6px; margin:10px 0; }
+    .input, .textarea, .select, input[type="datetime-local"]{
+      width:100%; padding:10px 12px; border:1px solid #e4e7ec;
+      border-radius:10px; background:#fafbfc; font:inherit;
+    }
+    .textarea{ min-height:90px; resize:vertical; }
+    .row{ display:flex; gap:10px; }
+    .row .field{ flex:1; }
+
+    .modal-actions{ display:flex; justify-content:flex-end; gap:10px; margin-top:12px; }
+    .btn-secondary{ background:#eef2f6; }
+    .btn-secondary:hover{ background:#e6ecf2; }
+
+    footer{
+      background:#f8f9fc; border-top:1px solid #e9eef3;
+      text-align:center; padding:12px; font-size:.95rem; color:#333;
+    }
+
+    .tooltip{
+      position:absolute; pointer-events:none;
+      background:#111; color:#fff; padding:6px 8px; font-size:.85rem;
+      border-radius:8px; opacity:0; transform: translate(-50%, -6px);
+      transition: opacity .12s ease, transform .12s ease;
+      z-index:50;
+    }
+     .footer {
+            padding: 5px;
+            background-color: #0f5b48;
+            
+        }
+
+        .footer-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            color:whitesmoke;
+            padding-top: 5px;
+            
+        }
+        .footer-link {
+            text-decoration: none;
+            color: wheat;
+            cursor: pointer;
+        }
+
+    .tooltip.show{ opacity:1; transform: translate(-50%, -10px); }
+    #notification-box {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2000;
+}
+
+.notif {
+  background: #236e5f;
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.2);
+  margin-top: 10px;
+  font-size: 0.95rem;
+  animation: fadeIn .3s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+    <header>
+        <h1>AnnaSeva</h1>
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="form.html">Surplus Food Form</a>
+            <a href="about.html" >About</a>
+            <a href="event.html" class="active">Events</a>
+            <a href="recipe.html">Recipe</a>
+            <a href="contact.html">Contact Us</a>
+            <a id="profile-link" href="profile.html" style="display: none;">Profile</a>
+            <a id="logout-link" href="#" style="display: none;" onclick="logout()">Logout</a>
+            <a id="login-link" href="login.html">Login</a>
+            <a id="signup-link" class="signup" href="signup.html">Sign Up</a>
+        </nav>
+    </header>
+      <!-- Toggle Button -->
+<button id="sidebarToggle" class="sidebar-toggle">☰</button>
+
+    <!-- Sidebar -->
+<div id="sidebar" class="sidebar">
+  <h2>Menu</h2>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="listing.html">Food Listings</a></li>
+    <li><a href="form.html">Surplus Food Form</a>
+    <li> <a href="about.html" class="active">About</a>
+    <li><a href="event.html">Events</a>
+    <li><a href="recipe.html">Recipe</a>
+    <li><a href="contact.html">Contact Us</a></li>
+    <li><a href="usage.html">Food Usage Form</a></li>
+    <li><a href="maps.html">View hotspots around you</a></li>
+    <li><a href="analytics.html">Analytics </a></li>
+    <li><a href="register.html">Volunteer Registration </a></li>
+    <li><a href="Call assistance.html">Call Assistance </a></li>
+  </ul>
+  </div>
+  <main>
+    <div class="wrap">
+      <div class="card head">
+        <h2 class="title">Community Calendar</h2>
+        <div class="actions">
+          <button class="btn btn-primary" id="addEventBtn">+ Add Event</button>
+        </div>
+      </div>
+
+      <div id="calendar" class="card"></div>
+    </div>
+  </main>
+
+
+  <!-- Modal -->
+  <div class="modal" id="eventModal">
+    <div class="modal-card">
+      <h3>Add Event</h3>
+
+      <div class="field">
+        <label for="eventTitle">Title</label>
+        <input id="eventTitle" class="input" type="text">
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="eventStart">Start</label>
+          <input id="eventStart" type="datetime-local">
+        </div>
+        <div class="field">
+          <label for="eventEnd">End (optional)</label>
+          <input id="eventEnd" type="datetime-local">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="eventDesc">Description</label>
+        <textarea id="eventDesc" class="textarea"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="eventColor">Label Color</label>
+        <select id="eventColor" class="select">
+          <option value="">Default</option>
+          <option value="#2d7ff9">Info</option>
+          <option value="#f59e0b">Warning</option>
+          <option value="#10b981">Success</option>
+          <option value="#ef4444">Urgent</option>
+        </select>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="cancelBtn">Cancel</button>
+        <button class="btn btn-primary" id="saveEventBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tooltip" class="tooltip"></div>
+  <!-- 🔔 Notification container -->
+  <div id="notification-box"></div>
+  <div id="tooltip" class="tooltip"></div>
+<!-- Footer -->
+ <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-copyright">
+                <p>&copy; 2025 Team HackGrid. All rights reserved.<br> Contact : +91 73187 88962 <br> Email: anna.seva.for.you@gmail.com</p>
+                <a href="#" class="footer-link">Back to top</a>
+            </div>
+        </div>
+    </footer>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const calendarEl = document.getElementById('calendar');
+      const addEventBtn = document.getElementById('addEventBtn');
+      const modal = document.getElementById('eventModal');
+      const saveBtn = document.getElementById('saveEventBtn');
+      const cancelBtn = document.getElementById('cancelBtn');
+
+      const titleInput = document.getElementById('eventTitle');
+      const startInput = document.getElementById('eventStart');
+      const endInput = document.getElementById('eventEnd');
+      const descInput = document.getElementById('eventDesc');
+      const colorSelect = document.getElementById('eventColor');
+
+      const tooltip = document.getElementById('tooltip');
+
+      let calendar;
+
+      async function loadEvents() {
+        try {
+          const res = await fetch('http://127.0.0.1:5000/events')
+
+          const events = await res.json();
+          calendar.removeAllEvents();
+          calendar.addEventSource(events);
+        } catch (err) {
+          console.error("Error loading events:", err);
+        }
+      }
+
+      calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        height: 'auto',
+        headerToolbar: {
+          left: 'prev,next today',
+          center: 'title',
+          right: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek'
+        },
+        navLinks: true,
+        selectable: true,
+        dayMaxEvents: true,
+        events: [],
+        dateClick: function(info){
+          startInput.value = formatDateTimeLocal(info.date);
+          endInput.value = '';
+          titleInput.value = '';
+          descInput.value = '';
+          colorSelect.value = '';
+          openModal();
+        },
+        eventMouseEnter: function(info){
+          const { event, jsEvent } = info;
+          tooltip.innerHTML = `<strong>${escapeHtml(event.title)}</strong>
+            ${event.extendedProps.description ? `<div style="margin-top:4px;color:#cbd5e1;">${escapeHtml(event.extendedProps.description)}</div>` : ''}`;
+          tooltip.style.left = jsEvent.pageX + 'px';
+          tooltip.style.top = jsEvent.pageY + 'px';
+          tooltip.classList.add('show');
+        },
+        eventMouseLeave: function(){
+          tooltip.classList.remove('show');
+        }
+      });
+
+      calendar.render();
+      loadEvents();
+
+      addEventBtn.addEventListener('click', () => {
+        titleInput.value = '';
+        descInput.value = '';
+        colorSelect.value = '';
+        startInput.value = '';
+        endInput.value = '';
+        openModal();
+      });
+
+      cancelBtn.addEventListener('click', closeModal);
+
+      saveBtn.addEventListener('click', async () => {
+        const title = titleInput.value.trim();
+        const start = startInput.value;
+        const end = endInput.value;
+        const description = descInput.value.trim();
+        const color = colorSelect.value || undefined;
+
+        if (!title || !start) {
+          alert('Please provide a Title and Start time.');
+          return;
+        }
+
+        const eventData = { title, start, end: end || null, description, backgroundColor: color, borderColor: color };
+
+        try {
+          const res = await fetch('http://127.0.0.1:5000/create_event', {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(eventData)
+          });
+
+          if (!res.ok) {
+            const errData = await res.json();
+            alert(errData.error || "Failed to save event");
+            return;
+          }
+
+          closeModal();
+          loadEvents();
+        } catch (err) {
+          console.error("Error saving event:", err);
+        }
+      });
+
+      function openModal() { modal.classList.add('open'); }
+      function closeModal() { modal.classList.remove('open'); }
+      function formatDateTimeLocal(date) {
+        const local = new Date(date.getTime() - (date.getTimezoneOffset() * 60000));
+        return local.toISOString().slice(0, 16);
+      }
+      function escapeHtml(str){
+        return String(str)
+          .replace(/&/g,'&amp;')
+          .replace(/</g,'&lt;')
+          .replace(/>/g,'&gt;')
+          .replace(/"/g,'&quot;')
+          .replace(/'/g,'&#039;');
+      }
+    });
+  </script>
+   <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const token = localStorage.getItem("token");
+        document.getElementById("profile-link").style.display = token ? "inline-block" : "none";
+        document.getElementById("logout-link").style.display = token ? "inline-block" : "none";
+        document.getElementById("login-link").style.display = token ? "none" : "inline-block";
+        document.getElementById("signup-link").style.display = token ? "none" : "inline-block";
+
+        const currentPage = window.location.pathname.split("/").pop();
+        const navLinks = document.querySelectorAll("nav a");
+        navLinks.forEach(link => {
+            if (link.getAttribute("href") === currentPage) link.classList.add("active");
+        });
+    });
+
+    function logout() {
+        localStorage.clear();
+        window.location.href = "login.html";
+    }
+</script>
+<script>document.getElementById("sidebarToggle").addEventListener("click", function () {
+  document.getElementById("sidebar").classList.toggle("show");
+});
+</script>
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+<!-- 🔔 Real-time Notifications via Socket.IO -->
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const socket = io("http://127.0.0.1:5000"); // Flask-SocketIO backend
+
+    socket.on("new_event", (data) => {
+      showNotification(`📅 New Event: ${data.title} — ${data.start}`);
+    });
+
+    function showNotification(message) {
+      const box = document.getElementById("notification-box");
+      const notif = document.createElement("div");
+      notif.className = "notif";
+      notif.innerText = message;
+      box.appendChild(notif);
+
+      // Auto remove after 5s
+      setTimeout(() => {
+        notif.remove();
+      }, 5000);
+
+      // Browser notification (optional)
+      if (Notification.permission === "granted") {
+        new Notification("AnnaSeva Event", { body: message });
+      }
+    }
+
+    // Ask notification permission once
+    if (Notification.permission !== "granted") {
+      Notification.requestPermission();
+    }
+  });
+</script>
+</body>
+</html>

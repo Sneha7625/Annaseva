@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to right, #74ebd5, #acb6e5);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      height: 100vh;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -250px;
+      width: 250px;
+      height: 100%;
+      background: #333;
+      color: white;
+      padding-top: 60px;
+      transition: left 0.3s ease;
+      z-index: 1000;
+    }
+    .sidebar ul { list-style: none; padding: 0; }
+    .sidebar ul li { padding: 10px; }
+    .sidebar ul li a { color: white; text-decoration: none; }
+    .sidebar.show { left: 0; }
+    .sidebar-toggle {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      color: #000;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+      z-index: 1100;
+      background: #fff;
+      border-radius: 4px;
+      font-size: 18px;
+    }
+    /* Header */
+    header {
+      background-color: #f8f9fc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 50px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    header h1 { font-size: 1.8rem; color: #0e0e0f; margin: 0; }
+    nav a {
+      margin: 0 10px;
+      font-size: 1rem;
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav .signup { background-color: #0175ff; color: white; padding: 8px 16px; border-radius: 4px; }
+    nav a:hover { color: #0175ff; }
+    nav a.active { color: #4caaa6; font-weight: bold; position: relative; }
+    nav a.active::after {
+      content: "";
+      position: absolute;
+      left: 50%; bottom: -5px;
+      transform: translateX(-50%);
+      width: 50%; height: 5px;
+      background-color: #4caaa6;
+      border-radius: 0 0 10px 10px;
+    }
+    .main-content {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-grow: 1;
+      margin-left: 0;
+      transition: margin-left 0.3s ease;
+    }
+    .main-content.active { margin-left: 250px; }
+    .profile-container {
+      background-color: white;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-align: left;
+      max-width: 700px;
+      width: 90%;
+      margin-top: 150px;
+    }
+    .profile-container h1 { font-size: 1.8rem; color: #333; text-align: center; }
+    .profile-container p { font-size: 1.1rem; margin: 10px 0; }
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 16px;
+      background-color: #3498db;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+    button:hover { background-color: #2980b9; transform: scale(1.05); }
+    button:active { transform: scale(1); }
+    /* Footer */
+    footer { text-align:center; padding:20px; background:#f8f9fc; margin-top:50px; }
+    @media (max-width: 768px) {
+      header h1 { font-size: 1.6rem; }
+      .hamburger { display: flex; }
+      .sidebar { left: -100%; }
+      .main-content.active { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>AnnaSeva</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="form.html">Surplus Food Form</a>
+      <a href="about.html">About</a>
+      <a href="event.html">Events</a>
+      <a href="recipe.html">Recipe</a>
+      <a href="contact.html">Contact Us</a>
+      <a id="profile-link" href="profile.html" style="display:none;">Profile</a>
+      <a id="logout-link" href="#" style="display:none;" onclick="logout()">Logout</a>
+      <a id="login-link" href="login.html">Login</a>
+      <a id="signup-link" class="signup" href="signup.html">Sign Up</a>
+    </nav>
+  </header>
+
+  <!-- Sidebar -->
+  <button id="sidebarToggle" class="sidebar-toggle">☰</button>
+  <div id="sidebar" class="sidebar">
+    <h2>Menu</h2>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="listing.html">Food Listings</a></li>
+      <li><a href="form.html">Surplus Food Form</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="event.html">Events</a></li>
+      <li><a href="recipe.html">Recipe</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="usage.html">Food Usage Form</a></li>
+      <li><a href="maps.html">View Hotspots</a></li>
+      <li><a href="analytics.html">Analytics</a></li>
+      <li><a href="register.html">Volunteer Registration </a></li>
+      <li><a href="Call assistance.html">Call Assistance</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content" id="mainContent">
+    <div class="profile-container">
+      <h1 id="welcome-message">Loading...</h1>
+      <p id="email-display"></p>
+      <p id="phone-display"></p>
+      <p id="role-display"></p>
+      <div id="extra-fields"></div>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Team HackGrid. All rights reserved.<br>
+      Contact : +91 73187 88962 <br> Email: anna.seva.for.you@gmail.com</p>
+    <a href="#">Back to top</a>
+  </footer>
+
+  <script>
+    // Fetch user profile
+    document.addEventListener("DOMContentLoaded", async () => {
+      const token = localStorage.getItem("token");
+      if (!token) {
+        document.getElementById("welcome-message").textContent = "Not logged in";
+        return;
+      }
+      try {
+        const response = await fetch("http://127.0.0.1:5000/profile", {
+          method: "GET",
+          headers: { "Authorization": "Bearer " + token }
+        });
+        const data = await response.json();
+        if (response.ok) {
+          const name = data.fullname || "User";
+          const email = data.email || "Not available";
+          const phone = data.phone || "Not available";
+          const role = data.role || "user";
+
+          document.getElementById("welcome-message").textContent = `Welcome, ${name}!`;
+          document.getElementById("email-display").textContent = `Email: ${email}`;
+          document.getElementById("phone-display").textContent = `Phone: ${phone}`;
+          document.getElementById("role-display").textContent = `Role: ${role}`;
+
+          // Show volunteer-specific details
+          let extraHtml = "";
+          if (role.toLowerCase() === "volunteer") {
+            if (data.ngoName) extraHtml += `<p><strong>NGO Name:</strong> ${data.ngoName}</p>`;
+            if (data.ngoReg) extraHtml += `<p><strong>NGO Reg No:</strong> ${data.ngoReg}</p>`;
+            if (data.skills) extraHtml += `<p><strong>Skills:</strong> ${data.skills}</p>`;
+            if (data.availability) extraHtml += `<p><strong>Availability:</strong> ${data.availability}</p>`;
+            if (data.collegeName) extraHtml += `<p><strong>College:</strong> ${data.collegeName}</p>`;
+            if (data.department) extraHtml += `<p><strong>Department:</strong> ${data.department}</p>`;
+            if (data.hotelName) extraHtml += `<p><strong>Hotel:</strong> ${data.hotelName}</p>`;
+            if (data.post) extraHtml += `<p><strong>Post:</strong> ${data.post}</p>`;
+          }
+          document.getElementById("extra-fields").innerHTML = extraHtml;
+        } else {
+          document.getElementById("welcome-message").textContent = "Session expired.";
+        }
+      } catch (err) {
+        console.error("Error:", err);
+        document.getElementById("welcome-message").textContent = "Unable to fetch profile data.";
+      }
+    });
+
+    // Logout
+    function logout() {
+      if (confirm("Are you sure you want to log out?")) {
+        localStorage.clear();
+        window.location.href = "index.html";
+      }
+    }
+
+    // Sidebar toggle
+    document.getElementById("sidebarToggle").addEventListener("click", () => {
+      document.getElementById("sidebar").classList.toggle("show");
+    });
+
+    // Auth links
+    document.addEventListener("DOMContentLoaded", () => {
+      const token = localStorage.getItem("token");
+      document.getElementById("profile-link").style.display = token ? "inline-block" : "none";
+      document.getElementById("logout-link").style.display = token ? "inline-block" : "none";
+      document.getElementById("login-link").style.display = token ? "none" : "inline-block";
+      document.getElementById("signup-link").style.display = token ? "none" : "inline-block";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up -AnnaSeva</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f7faff;
+
+  /* Multiple background images */
+  background-image: 
+    url('https://maktoobmedia.com/wp-content/uploads/2023/05/DSC4427-1536x1024.jpg'),
+    url('https://t4.ftcdn.net/jpg/02/01/74/57/360_F_201745761_KpkgmKiFR7DNRw1p9ss3keyQ9gIQkL5v.jpg'),
+    url('https://media.istockphoto.com/id/1938614035/photo/volunteer-serving-food-to-the-homeless-in-the-community-charitable-donation-center-concept-of.jpg?s=612x612&w=0&k=20&c=y-NJYW6NlEYLV_tXT3GYWnPOkZGfMzgdTz40WMVez60='),
+    url('https://t4.ftcdn.net/jpg/02/01/74/57/360_F_201745761_KpkgmKiFR7DNRw1p9ss3keyQ9gIQkL5v.jpg');
+
+  background-size: cover, cover, cover, cover;
+  background-position: center, center, center, center;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+
+  /* Animate movement */
+  animation: moveBackground 60s linear infinite;
+}
+
+@keyframes moveBackground {
+  0% {
+    background-position: 0 0, 50% 50%, 100% 100%, 150% 150%;
+  }
+  50% {
+    background-position: 1000px 500px, 75% 25%, 50% 75%, 25% 50%;
+  }
+  100% {
+    background-position: 0 0, 50% 50%, 100% 100%, 150% 150%;
+  }
+}
+
+          
+    .sidebar {
+  position: fixed;
+  top: 0;
+  left: -250px; /* hidden by default */
+  width: 250px;
+  height: 100%;
+  background: #333;
+  color: white;
+  padding-top: 60px;
+  transition: left 0.3s ease;
+  z-index: 1000;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  padding: 10px;
+}
+
+.sidebar ul li a {
+  color: white;
+  text-decoration: none;
+}
+
+.sidebar.show {
+  left: 0; /* slide in */
+}
+
+.sidebar-toggle {
+  position: fixed;
+  top: 15px;
+  left: 15px; 
+  color: rgb(2, 2, 2);
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+
+        /* Header */
+    header {
+      background-color: #f8f9fc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 50px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header h1 {
+      font-size: 1.8rem;
+      color: #0e0e0f;
+      margin: 0;
+    }
+    nav a {
+      margin: 0 15px;
+      font-size: 1rem;
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav .signup {
+      background-color: #025231;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 4px;
+    }
+    nav a:hover {
+      color: #a6ceff;
+      box-shadow: #3cc413;
+    }
+    nav a.active {
+      position: relative;
+      color: #4caaa6;
+      font-weight: bold;
+    }
+    nav a.active::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      transform: translateX(-50%);
+      width: 50%;
+      height: 5px;
+      background-color: #4caaa6;
+      border-radius: 0 0 10px 10px;
+    }
+        .outer-box {
+            justify-content: center;    /* center horizontally */
+            align-items: center;        /* center vertically */
+            min-height: calc(100vh - 80px); /* take full viewport minus header height */
+         
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;              /* add this */
+            padding: 50px;
+            }
+
+
+        .signup-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 8px;
+            width: 350px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #236e5f;
+            margin-bottom: 20px;
+        }
+
+        .signup-container label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .signup-container input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 18px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            background-color: #f9f9f9;
+        }
+
+        .signup-container input:focus {
+            outline: none;
+            border-color: #236e5f;
+        }
+
+        .signup-container input[type="submit"] {
+            background-color: #236e5f;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .signup-container input[type="submit"]:hover {
+            background-color: #236e5f;
+        }
+
+        .captcha-box {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .captcha-box input[type="checkbox"] {
+            margin-right: 10px;
+        }
+
+        .error {
+            color: red;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 50px 20px;
+      
+    }
+        /* Footer */
+     .footer {
+            padding: 5px;
+            background-color: #0f5b48;
+            
+        }
+
+        .footer-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            color:whitesmoke;
+            padding-top: 5px;
+            
+        }
+        .footer-link {
+            text-decoration: none;
+            color: wheat;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>AnnaSeva</h1>
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="form.html">Surplus Food Form</a>
+          <a href="about.html">About</a>
+          <a href="event.html">Events</a>
+          <a href="recipe.html">Recipe</a>
+          <a href="contact.html">Contact Us</a>
+          <a id="profile-link" href="profile.html" style="display: none;">Profile</a>
+          <a id="logout-link" href="#" style="display: none;" onclick="logout()">Logout</a>
+          <a id="login-link" href="login.html">Login</a>
+          <a id="signup-link" class="signup" href="signup.html">Sign Up</a>
+        </nav>
+        </header>
+          <!-- Toggle Button -->
+<button id="sidebarToggle" class="sidebar-toggle">☰</button>
+
+<!-- Sidebar -->
+<div id="sidebar" class="sidebar">
+<h2>Menu</h2>
+<ul>
+  <li><a href="index.html">Home</a></li>
+  <li><a href="listing.html">Food Listings</a></li>
+  <li><a href="form.html">Surplus Food Form</a>
+  <li> <a href="about.html" class="active">About</a>
+  <li><a href="event.html">Events</a>
+  <li><a href="recipe.html">Recipe</a>
+  <li><a href="contact.html">Contact Us</a></li>
+  <li><a href="usage.html">Food Usage Form</a></li>
+  <li><a href="maps.html">View hotspots around you</a></li>
+  <li><a href="analytics.html">Analytics </a></li>
+  <li><a href="register.html">Volunteer Registration </a></li>
+  <li><a href="Call assistance.html">Call Assistance </a></li>
+</ul>
+</div>
+
+    <div class="outer-box">
+        <div class="signup-container">
+            <h2>User Sign Up</h2>
+            <form id="signup-form">
+                <label for="name">Name</label>
+                <input type="text" id="name" required>
+                
+                <label for="email">Email ID</label>
+                <input type="email" id="email" required>
+
+                <label for="address">Address</label>
+                <input type="text" id="address" required>
+
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" pattern="[0-9]{10}" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" required>
+
+                <label for="confirm-password">Confirm Password</label>
+                <input type="password" id="confirm-password" required>
+                <div id="error-message" class="error"></div>
+
+                <div class="captcha-box">
+                    <input type="checkbox" id="captcha" required>
+                    <label for="captcha">I'm not a robot</label>
+                </div>
+
+                <input type="submit" value="Sign Up"> 
+            </form>
+        </div>
+    </div>
+     <!-- Footer -->
+ <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-copyright">
+                <p>&copy; 2025 Team HackGrid. All rights reserved.<br> Contact : +91 73187 88962 <br> Email: anna.seva.for.you@gmail.com</p>
+                <a href="#" class="footer-link">Back to top</a>
+            </div>
+        </div>
+    </footer>
+  <script>
+    document.getElementById("signup-form").addEventListener("submit", function(event) {
+        event.preventDefault(); 
+    
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const address = document.getElementById("address").value;
+        const phone = document.getElementById("phone").value;
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirm-password").value;
+        const errorMessage = document.getElementById("error-message");
+    
+        if (password !== confirmPassword) {
+            alert("Passwords do not match!");
+            return;
+        }
+    
+        // ✅ Send all fields to Flask backend
+        fetch("http://127.0.0.1:5000/signup", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, email, address, phone, password })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.message) {
+                alert("Signup successful! Redirecting to login...");
+                window.location.href = "login.html"; 
+            } else {
+                alert("Signup failed: " + data.error);
+            }
+        })
+        .catch(error => console.error("Error:", error));
+    });
+    </script>
+    
+<script>
+
+document.getElementById("sidebarToggle").addEventListener("click", function () {
+    document.getElementById("sidebar").classList.toggle("show");
+});
+</script>
+
+</body>
+</html>

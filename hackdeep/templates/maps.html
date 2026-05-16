@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotspots - AnnaSeva</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<link href="https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Segoe UI', sans-serif; margin:0; background:#f4f9f8; }
+
+/* Header */
+header {
+  background-color: #f8f9fc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  position: sticky;
+  top:0;
+  z-index:999;
+}
+header h1 { font-size:1.8rem; color:#0e0e0f; margin:0; }
+nav a { margin:0 12px; font-size:1rem; color:#333; text-decoration:none; font-weight:500; }
+nav a.signup { background:#065227; color:white; padding:6px 14px; border-radius:5px; }
+nav a:hover { color:#0175ff; transition:0.3s; }
+nav a.active { color:#4caaa6; font-weight:bold; position:relative; }
+nav a.active::after { content:""; position:absolute; left:50%; bottom:-5px; transform:translateX(-50%); width:50%; height:3px; background:#4caaa6; border-radius:0 0 5px 5px; }
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top:0;
+  left:-250px;
+  width:250px;
+  height:100%;
+  background:#333;
+  color:white;
+  padding-top:60px;
+  transition:left 0.3s ease;
+  z-index:1000;
+}
+.sidebar ul { list-style:none; padding:0; }
+.sidebar ul li { padding:10px; }
+.sidebar ul li a { color:white; text-decoration:none; }
+.sidebar.show { left:0; }
+.sidebar-toggle {
+  position: fixed;
+  top:15px;
+  left:15px;
+  color:#fff;
+  background:#dbdcdc;
+  border:none;
+  padding:8px 12px;
+  cursor:pointer;
+  z-index:1100;
+  border-radius:5px;
+}
+
+/* Map & Controls */
+#map { height:80vh; width:100%; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1); margin-top:15px; }
+#controls {
+  position:absolute;
+  top:15px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:10px;
+  background:white;
+  padding:12px 18px;
+  border-radius:15px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+  z-index:1000;
+}
+#search-input, #filter-select {
+  padding:8px 12px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-size:1rem;
+}
+#search-input:focus, #filter-select:focus { outline:none; border-color:#0175ff; box-shadow:0 0 5px rgba(1,117,255,0.4); }
+
+/* Footer */
+.footer {
+  padding:15px 0;
+  background:#f8f9fc;
+  text-align:center;
+  color:#222;
+  border-top:1px solid #ddd;
+  font-size:0.9rem;
+}
+
+/* Marker legend */
+.legend {
+  position:absolute;
+  bottom:20px;
+  right:20px;
+  background:white;
+  padding:10px 15px;
+  border-radius:10px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.2);
+  z-index:1000;
+  font-size:0.9rem;
+}
+.legend div { display:flex; align-items:center; margin-bottom:5px; }
+.legend span { display:inline-block; width:16px; height:16px; margin-right:8px; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; color:white;}
+.legend .ngo { background:green; }
+.legend .college { background:rgb(8, 99, 61); border-radius:3px; }
+.legend .hotel { background:red; border-radius:3px; }
+.legend .disaster { background:orange; border-radius:50%; }
+
+/* Popup styling */
+.leaflet-popup-content-wrapper {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+
+  .footer {
+            padding: 5px;
+            background-color: #0f5b48;
+            
+        }
+
+        .footer-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            color:whitesmoke;
+            padding-top: 5px;
+            
+        }
+        .footer-link {
+            text-decoration: none;
+            color: wheat;
+            cursor: pointer;
+        }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>AnnaSeva</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="form.html">Surplus Food Form</a>
+    <a href="about.html" class="active">About</a>
+    <a href="event.html">Events</a>
+    <a href="recipe.html">Recipe</a>
+    <a href="contact.html">Contact Us</a>
+    <a id="profile-link" href="profile.html" style="display: none;">Profile</a>
+    <a id="logout-link" href="#" style="display: none;" onclick="logout()">Logout</a>
+    <a id="login-link" href="login.html">Login</a>
+    <a id="signup-link" class="signup" href="signup.html">Sign Up</a>
+  </nav>
+</header>
+
+<button id="sidebarToggle" class="sidebar-toggle">☰</button>
+
+<div id="sidebar" class="sidebar">
+  <h2>Menu</h2>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="listing.html">Food Listings</a></li>
+    <li><a href="form.html">Surplus Food Form</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="event.html">Events</a></li>
+    <li><a href="recipe.html">Recipe</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+    <li><a href="usage.html">Food Usage Form</a></li>
+    <li><a href="maps.html">View hotspots around you</a></li>
+    <li><a href="analytics.html">Analytics </a></li>
+    <li><a href="register.html">Volunteer Registration </a></li>
+    <li><a href="Call assistance.html">Call Assistance </a></li>
+  </ul>
+</div>
+
+<div id="map-container" style="position: relative;">
+  <div id="controls">
+    <input type="text" id="search-input" placeholder="Search location..." list="suggestions">
+    <datalist id="suggestions"></datalist>
+    <select id="filter-select">
+      <option value="all">All</option>
+      <option value="ngo">NGOs</option>
+      <option value="college">Colleges</option>
+      <option value="hotel">Hotels</option>
+      <option value="disaster">All Disasters</option>
+      <option value="earthquake">Earthquake</option>
+      <option value="flood">Flood</option>
+      <option value="drought">Drought</option>
+    </select>
+  </div>
+  <div id="map"></div>
+  <div class="legend">
+    <div><span class="ngo"></span>NGO</div>
+    <div><span class="college"></span>College</div>
+    <div><span class="hotel"></span>Hotels</div>
+    <div><span class="disaster"></span>Disaster</div>
+  </div>
+</div>
+
+<footer class="footer">
+        <div class="footer-container">
+            <div class="footer-copyright">
+                <p>&copy; 2025 Team HackGrid. All rights reserved.<br> Contact : +91 73187 88962 <br> Email: anna.seva.for.you@gmail.com</p>
+                <a href="#" class="footer-link">Back to top</a>
+            </div>
+        </div>
+    </footer>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const token = localStorage.getItem("token");
+  document.getElementById("profile-link").style.display = token ? "inline-block" : "none";
+  document.getElementById("logout-link").style.display = token ? "inline-block" : "none";
+  document.getElementById("login-link").style.display = token ? "none" : "inline-block";
+  document.getElementById("signup-link").style.display = token ? "none" : "inline-block";
+});
+
+function logout() {
+  localStorage.clear();
+  window.location.href = "login.html";
+}
+
+document.getElementById("sidebarToggle").addEventListener("click", function () {
+  document.getElementById("sidebar").classList.toggle("show");
+});
+
+// Initialize map
+let map = L.map('map', { zoomControl: false });
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
+L.control.zoom({ position: 'topright' }).addTo(map);
+
+let disasterMarkers = [];
+let amenityMarkers = [];
+let searchMarker = null;
+
+// Sample disaster data
+let disasterData = [
+  { lat:22.5726, lon:88.4343, type:'earthquake', name:'Earthquake in Kolkata', description:'Magnitude 4.2', date:'2025-08-22T10:00:00Z' },
+  { lat:22.567, lon:88.43, type:'flood', name:'Flood Warning', description:'High water level', date:'2025-08-21T12:00:00Z' },
+  { lat:22.58, lon:88.44, type:'drought', name:'Drought Alert', description:'Low rainfall area', date:'2025-08-20T09:00:00Z' }
+];
+
+// Show disaster markers
+function showDisasters(filterType='all'){
+  disasterMarkers.forEach(m => map.removeLayer(m));
+  disasterMarkers = [];
+  disasterData.forEach(ev=>{
+    if(filterType!=='all' && ev.type !== filterType) return;
+    const marker = L.circleMarker([ev.lat, ev.lon], {
+      radius:8, fillColor:'orange', color:'#000', weight:1, fillOpacity:0.8
+    }).addTo(map);
+    marker.bindPopup(
+      `<b>${ev.name}</b><br>Type: ${ev.type}<br>${ev.description}<br>${new Date(ev.date).toLocaleString()}`
+    );
+    disasterMarkers.push(marker);
+  });
+}
+
+// Load nearby amenities
+async function loadNearby(lat, lng){
+  const overpassQuery = `
+  [out:json][timeout:25];
+  (
+    node["amenity"~"college|university|school|institute"](around:5000,${lat},${lng});
+    node["amenity"~"restaurant|fast_food|cafe|hotel|guest_house|motel"](around:5000,${lat},${lng});
+    node["amenity"~"ngo|social_facility|charity"](around:5000,${lat},${lng});
+  );
+  out center;
+  `;
+  const url = "https://overpass-api.de/api/interpreter?data=" + encodeURIComponent(overpassQuery);
+  const res = await fetch(url);
+  const data = await res.json();
+
+  amenityMarkers.forEach(m => map.removeLayer(m));
+  amenityMarkers = [];
+
+  data.elements.forEach(el => {
+    let type='', color='red', name=el.tags.name||'Unknown';
+    if(el.tags.amenity==='college'||el.tags.amenity==='university'||el.tags.amenity==='school'||el.tags.amenity==='institute'){ type='college'; color='blue'; }
+    else if(el.tags.amenity==='restaurant'||el.tags.amenity==='fast_food'||el.tags.amenity==='cafe'||el.tags.amenity==='hotel'||el.tags.amenity==='guest_house'||el.tags.amenity==='motel'){ type='hotel'; color='red'; }
+    else if(el.tags.amenity==='ngo'||el.tags.amenity==='social_facility'||el.tags.amenity==='charity'){ type='ngo'; color='green'; }
+
+    if(document.getElementById('filter-select').value!=='all' && document.getElementById('filter-select').value!==type) return;
+
+    const marker = L.circleMarker([el.lat, el.lon], {
+      radius:8, fillColor: color, color:'#000', weight:1, fillOpacity:0.8
+    }).addTo(map);
+    marker.bindPopup(`<b>${name}</b><br>Type: ${type}`);
+    amenityMarkers.push(marker);
+  });
+}
+
+// Search autocomplete
+document.getElementById('search-input').addEventListener('input', async e=>{
+  const query=e.target.value;
+  if(query.length<3) return;
+  const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&countrycodes=IN&q=${query}&limit=5`);
+  const data = await res.json();
+  const datalist=document.getElementById('suggestions');
+  datalist.innerHTML='';
+  data.forEach(place=>{
+    const option=document.createElement('option');
+    option.value=place.display_name;
+    datalist.appendChild(option);
+  });
+});
+
+// On enter, go to location
+document.getElementById('search-input').addEventListener('change', async e=>{
+  const query=e.target.value;
+  if(!query) return;
+  const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&countrycodes=IN&q=${query}&limit=1`);
+  const data = await res.json();
+  if(!data.length) return alert('Location not found');
+  const loc = data[0];
+  const lat=loc.lat, lng=loc.lon;
+  map.setView([lat,lng],14);
+  if(searchMarker) map.removeLayer(searchMarker);
+  searchMarker=L.marker([lat,lng]).addTo(map).bindPopup(`<b>${loc.display_name}</b>`).openPopup();
+
+  const filter=document.getElementById('filter-select').value;
+  if(['disaster','earthquake','flood','drought'].includes(filter)){
+    showDisasters(filter==='disaster'? 'all' : filter);
+  }else{
+    loadNearby(lat,lng);
+  }
+});
+
+// Filter change
+document.getElementById('filter-select').addEventListener('change', ()=>{
+  const filter=document.getElementById('filter-select').value;
+  const center = searchMarker ? searchMarker.getLatLng() : map.getCenter();
+  if(['disaster','earthquake','flood','drought'].includes(filter)){
+    showDisasters(filter==='disaster'? 'all' : filter);
+  }else{
+    loadNearby(center.lat, center.lng);
+  }
+});
+
+// On load: use geolocation
+function initMapWithLocation(lat,lng){
+  map.setView([lat,lng],14);
+  if(searchMarker) map.removeLayer(searchMarker);
+  searchMarker=L.marker([lat,lng]).addTo(map).bindPopup('<b>Your Location</b>').openPopup();
+
+  const filter=document.getElementById('filter-select').value;
+  if(['disaster','earthquake','flood','drought'].includes(filter)){
+    showDisasters(filter==='disaster'? 'all' : filter);
+  }else{
+    loadNearby(lat,lng);
+  }
+}
+
+if(navigator.geolocation){
+  navigator.geolocation.getCurrentPosition(pos=>{
+    initMapWithLocation(pos.coords.latitude,pos.coords.longitude);
+  }, ()=>{
+    initMapWithLocation(22.5726,88.4343); // default to Kolkata
+  });
+}else{
+  initMapWithLocation(22.5726,88.4343);
+}
+</script>
+
+</body>
+</html>

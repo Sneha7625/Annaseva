@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe - AnnaSeva</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      overflow-x: hidden;
+      background-color: #f0f2f5;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -250px;
+      width: 250px;
+      height: 100%;
+      background: #333;
+      color: white;
+      padding-top: 60px;
+      transition: left 0.3s ease;
+      z-index: 1000;
+    }
+    .sidebar ul { list-style: none; padding: 0; }
+    .sidebar ul li { padding: 10px; }
+    .sidebar ul li a { color: white; text-decoration: none; }
+    .sidebar.show { left: 0; }
+    .sidebar-toggle {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      color: #000;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+      z-index: 1100;
+      background: #fff;
+      border-radius: 4px;
+      font-size: 18px;
+    }
+
+    /* Header */
+    header {
+      background-color: #f8f9fc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 50px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    header h1 { font-size: 1.8rem; color: #0e0e0f; margin: 0; }
+    nav a {
+      margin: 0 10px;
+      font-size: 1rem;
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav .signup { background-color: #035b1f; color: white; padding: 8px 16px; border-radius: 4px; }
+    nav a:hover { color: #0175ff; }
+    nav a.active { color: #4caaa6; font-weight: bold; position: relative; }
+    nav a.active::after {
+      content: "";
+      position: absolute;
+      left: 50%; bottom: -5px;
+      transform: translateX(-50%);
+      width: 50%; height: 5px;
+      background-color: #4caaa6;
+      border-radius: 0 0 10px 10px;
+    }
+
+    /* Main */
+    main {
+      padding: 20px 10px;
+      max-width: 1250px;
+      margin: auto;
+    }
+    h2 { font-size: 2rem; color: #333; padding-bottom: 20px; text-align: center; }
+
+    /* Recipe Header */
+    .recipe-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 20px;
+    }
+    .add-recipe-btn {
+      background-color: #0f5b48;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .add-recipe-btn:hover { background-color: #005fcc; }
+
+    /* Cards */
+    .card-container {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+    .card {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 300px;
+      transition: transform 0.3s ease;
+    }
+    .card:hover { transform: translateY(-10px); }
+    .card img {
+      width: 90%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px 8px 0 0;
+      display: block;
+    }
+    .card h3 { font-size: 1.4rem; margin: 10px 15px; }
+    .card p { font-size: 1rem; margin: 0 15px 15px; color: #666; }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center; align-items: center;
+    }
+    .modal-content {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      width: 500px;
+      max-width: 95%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-content h3 { text-align: center; margin-bottom: 15px; }
+    .modal-content input, .modal-content textarea { width: 100%; margin: 10px 0; padding: 10px; border-radius: 5px; border: 1px solid #ccc; }
+    .modal-content button { display: block; margin: 10px auto; padding: 10px 20px; border: none; border-radius: 5px; background: #0f5b48; color: white; cursor: pointer; }
+    .close { float: right; font-size: 20px; cursor: pointer; color: red; }
+
+    /* Footer */
+     .footer {
+            padding: 5px;
+            background-color: #0f5b48;
+            
+        }
+
+        .footer-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            color:whitesmoke;
+            padding-top: 5px;
+            
+        }
+        .footer-link {
+            text-decoration: none;
+            color: wheat;
+            cursor: pointer;
+        }
+            
+    
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>AnnaSeva</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="form.html">Surplus Food Form</a>
+      <a href="about.html">About</a>
+      <a href="event.html">Events</a>
+      <a href="recipe.html" class="active">Recipe</a>
+      <a href="contact.html">Contact Us</a>
+      <a id="profile-link" href="profile.html" style="display:none;">Profile</a>
+      <a id="logout-link" href="#" style="display:none;" onclick="logout()">Logout</a>
+      <a id="login-link" href="login.html">Login</a>
+      <a id="signup-link" class="signup" href="signup.html">Sign Up</a>
+    </nav>
+  </header>
+
+  <!-- Sidebar -->
+  <button id="sidebarToggle" class="sidebar-toggle">☰</button>
+  <div id="sidebar" class="sidebar">
+    <h2>Menu</h2>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="listing.html">Food Listings</a></li>
+      <li><a href="form.html">Surplus Food Form</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="event.html">Events</a></li>
+      <li><a href="recipe.html" class="active">Recipe</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="usage.html">Food Usage Form</a></li>
+      <li><a href="maps.html">View Hotspots</a></li>
+      <li><a href="analytics.html">Analytics</a></li>
+      <li><a href="register.html">Volunteer Registration </a></li>
+      <li><a href="Call assistance.html">Call Assistance</a></li>
+    </ul>
+  </div>
+
+  <!-- Main -->
+  <main>
+    <div class="recipe-header">
+      <h2>Turn Leftovers into Love</h2>
+      <button id="addRecipeBtn" class="add-recipe-btn">+ Add Recipe</button>
+    </div>
+
+    <div id="cardContainer" class="card-container">
+      <!-- Hardcoded featured recipes -->
+      <div class="card">
+        <img src="images/Roti Pizza.png" alt="Leftover Roti → Roti Pizza">
+        <h3>Leftover Roti → Roti Pizza</h3>
+        <p>Use leftover roti/chapati as a pizza base.<br>Spread sauce/ketchup, add veggies, cheese, and bake or cook on tawa.</p>
+      </div>
+      <div class="card">
+        <img src="images/Rice → Fried Rice.png" alt="Rice → Fried Rice">
+        <h3>Rice → Fried Rice</h3>
+        <p>Take leftover plain rice.<br>Stir fry with garlic, onion, veggies, soy sauce, and egg/chicken (optional).</p>
+      </div>
+      <div class="card">
+        <img src="images/Bread → Bread Upma.png" alt="Bread → Bread Upma">
+        <h3>Bread → Bread Upma</h3>
+        <p>Tear leftover bread into pieces.<br>Toss with onion, tomato, curry leaves, and spices for a quick breakfast.</p>
+      </div>
+      <div class="card">
+        <img src="images/Dal → Dal Paratha.png" alt="Dal → Dal Paratha">
+        <h3>Dal → Dal Paratha</h3>
+        <p>Mix leftover dal into wheat flour dough.<br>Roll out parathas and cook with ghee.</p>
+      </div>
+      <div class="card">
+        <img src="images/Vegetable Curry → Mixed Veg Sandwich.png" alt="Vegetable Curry → Mixed Veg Sandwich">
+        <h3>Vegetable Curry → Mixed Veg Sandwich</h3>
+        <p>Mash leftover dry sabzi (like aloo gobi, bhindi, paneer).<br>Spread between bread slices, toast with butter.</p>
+      </div>
+      <div class="card">
+        <img src="images/Boiled Potato → Aloo Tikki.png" alt="Boiled Potato → Aloo Tikki">
+        <h3>Boiled Potato → Aloo Tikki</h3>
+        <p>Mash boiled potato from leftovers.<br>Add spices, make tikkis, shallow fry.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div id="recipeModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeModal">&times;</span>
+      <h3>Share Your Recipe</h3>
+      <form id="recipeForm" enctype="multipart/form-data">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="text" name="title" placeholder="Recipe Title" required>
+        <input type="text" name="cuisine" placeholder="Cuisine (e.g., Italian, Indian)">
+        <input type="text" name="cooking_time" placeholder="Cooking Time (in minutes)">
+        <input type="text" name="servings" placeholder="Servings (e.g., 2 people)">
+        <label>Upload Dish Photos</label>
+        <input type="file" name="photos" multiple>
+        <textarea name="instructions" rows="5" placeholder="Write your recipe steps" required></textarea>
+        <button type="submit">Post Recipe</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+ <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-copyright">
+                <p>&copy; 2025 Team HackGrid. All rights reserved.<br> Contact : +91 73187 88962 <br> Email: anna.seva.for.you@gmail.com</p>
+                <a href="#" class="footer-link">Back to top</a>
+            </div>
+        </div>
+    </footer>
+
+  <script>
+    // Auth Links
+    document.addEventListener("DOMContentLoaded", () => {
+      const token = localStorage.getItem("token");
+      document.getElementById("profile-link").style.display = token ? "inline-block" : "none";
+      document.getElementById("logout-link").style.display = token ? "inline-block" : "none";
+      document.getElementById("login-link").style.display = token ? "none" : "inline-block";
+      document.getElementById("signup-link").style.display = token ? "none" : "inline-block";
+
+      loadDatabaseRecipes();
+    });
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = "login.html";
+    }
+
+    document.getElementById("sidebarToggle").addEventListener("click", () => {
+      document.getElementById("sidebar").classList.toggle("show");
+    });
+
+    // Modal
+    const modal = document.getElementById("recipeModal");
+    const addBtn = document.getElementById("addRecipeBtn");
+    const closeBtn = document.getElementById("closeModal");
+    const cardContainer = document.getElementById("cardContainer");
+
+    addBtn.onclick = () => { modal.style.display = "flex"; };
+    closeBtn.onclick = () => { modal.style.display = "none"; };
+    window.onclick = (e) => { if (e.target == modal) modal.style.display = "none"; };
+
+    // Load database recipes (below hardcoded ones)
+    async function loadDatabaseRecipes() {
+      try {
+        const res = await fetch("http://127.0.0.1:5000/recipes");
+        const recipes = await res.json();
+
+        recipes.forEach(recipe => {
+          const newCard = document.createElement("div");
+          newCard.className = "card";
+
+          const imagesHTML = recipe.photos.length
+            ? recipe.photos.map(p => `<img src="${p}" alt="${recipe.title}">`).join('')
+            : '<img src="images/default.png" alt="Default Image">';
+
+          newCard.innerHTML = `
+            ${imagesHTML}
+            <h3>${recipe.title}</h3>
+            <p>${recipe.instructions}</p>
+          `;
+          cardContainer.appendChild(newCard);
+        });
+      } catch(err) {
+        console.error(err);
+      }
+    }
+
+    // Submit Recipe
+    document.getElementById("recipeForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const formData = new FormData(form);
+      const submitBtn = form.querySelector("button[type='submit']");
+      submitBtn.disabled = true;
+
+      try {
+        const response = await fetch("http://127.0.0.1:5000/submit_recipe", { method: "POST", body: formData });
+        const result = await response.json();
+        if (response.ok) {
+          alert("✅ Recipe submitted successfully!");
+          loadDatabaseRecipes();
+          form.reset();
+          modal.style.display = "none";
+        } else {
+          alert("❌ Error: " + (result.error || "Something went wrong"));
+        }
+      } catch(err) {
+        console.error(err);
+        alert("⚠️ Could not connect to server.");
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+</html>
